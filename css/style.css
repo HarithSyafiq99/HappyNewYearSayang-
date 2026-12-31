@@ -2919,6 +2919,8 @@ body::before {
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
+  width: max-content;
+  max-width: min(90vw, 420px);
   background: linear-gradient(135deg, #ff6b9d, #e6397a);
   color: #ffffff;
   font-weight: 700;
@@ -3129,22 +3131,45 @@ body::before {
 }
 
 /* ==========================================================================
-   RESPONSIVE DESIGN (MOBILE & TABLET)
+   RESPONSIVE DESIGN (IPAD / TABLET & MOBILE PHONES)
    ========================================================================== */
-@media (max-width: 780px) {
-  .nav-links {
-    display: none;
+
+/* iPad & Tablet (up to 1024px) */
+@media (max-width: 1024px) {
+  body {
+    /* Fixes iOS Safari/iPadOS background-attachment: fixed zoom glitch */
+    background-attachment: scroll;
+  }
+  .bifold-book {
+    width: 332px;
+    height: 505px;
+  }
+  .memory-modal-card {
+    width: min(760px, 96%);
+  }
+}
+
+/* Narrow Tablet & Large Phones (up to 760px) */
+@media (max-width: 760px) {
+  .section-block {
+    padding: 40px 0;
+  }
+  .hero-section {
+    padding: 36px 0 28px;
   }
   .tucked-card-callout {
-    top: 8%;
-    right: 2%;
+    top: 6%;
+    right: 6px;
     font-size: 0.75rem;
     padding: 5px 11px;
   }
   /* Mobile Responsive Top-Fold 3D Bouquet Card */
+  .bifold-scene {
+    min-height: auto;
+  }
   .bifold-book {
-    width: min(335px, 90vw);
-    height: 430px;
+    width: min(350px, 92vw);
+    height: min(515px, 84dvh);
   }
   .bifold-scene.is-open .bifold-book {
     transform: translateX(0);
@@ -3165,25 +3190,38 @@ body::before {
   .bifold-page-right {
     border-radius: 20px;
   }
+  .bcard-message-text {
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
   .hero-card {
-    padding: 46px 18px 36px;
+    padding: 46px 18px 34px;
+  }
+  .coquette-bow-top {
+    margin: -68px auto 8px;
+  }
+  .corner-deco {
+    font-size: 1.45rem;
   }
   .time-box {
-    min-width: 62px;
-    padding: 8px 8px;
+    min-width: 60px;
+    padding: 8px 6px;
   }
   .time-num {
     font-size: 1.35rem;
   }
-  .full-greeting-card {
-    padding: 28px 20px;
+  .modal-card {
+    max-height: 90dvh;
+    padding: 26px 16px 22px;
   }
   .memory-modal-grid {
     grid-template-columns: 1fr;
+    gap: 18px;
   }
   .polaroid-frame {
     transform: rotate(0deg);
     max-width: 380px;
+    width: 100%;
     margin: 0 auto;
   }
   .finale-collage-grid {
@@ -3194,9 +3232,65 @@ body::before {
   }
 }
 
-@media (max-width: 420px) {
-  .btn-label-sm {
-    display: none;
+/* Small Mobile Phones (up to 480px) */
+@media (max-width: 480px) {
+  .container {
+    width: 94%;
+  }
+  .hero-card {
+    padding: 42px 14px 30px;
+  }
+  .countdown-wrapper {
+    padding: 14px 10px;
+  }
+  .countdown-grid {
+    gap: 5px;
+  }
+  .time-box {
+    min-width: 0;
+    flex: 1;
+    max-width: 70px;
+    padding: 8px 4px;
+    border-radius: 12px;
+  }
+  .time-num {
+    font-size: 1.25rem;
+  }
+  .time-unit {
+    font-size: 0.68rem;
+  }
+  .time-sep {
+    font-size: 1.15rem;
+  }
+  .hero-cta-group {
+    gap: 10px;
+  }
+  .btn-primary-love,
+  .btn-secondary-love,
+  .btn-sparkle-love {
+    font-size: 0.9rem;
+    padding: 11px 18px;
+  }
+  .giant-flower-showcase {
+    padding: 26px 12px 30px;
+  }
+  .flower-whisper-bubble {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+  .bloom-status-bar {
+    padding: 7px 14px;
+    gap: 8px;
+  }
+  .bloom-stage-text {
+    font-size: 0.82rem;
+  }
+  .months-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .game-stage-container {
+    min-height: 295px;
   }
   .match-grid {
     grid-template-columns: repeat(3, 80px);
@@ -3207,12 +3301,36 @@ body::before {
     height: 98px;
   }
   .puzzle-grid {
-    grid-template-columns: repeat(2, 110px);
-    grid-template-rows: repeat(2, 110px);
+    grid-template-columns: repeat(2, 108px);
+    grid-template-rows: repeat(2, 108px);
   }
   .puzzle-tile {
-    width: 110px;
-    height: 110px;
-    background-size: 220px 220px;
+    width: 108px;
+    height: 108px;
+    background-size: 216px 216px;
+  }
+  .scratch-wrap {
+    width: min(280px, 86vw);
+    height: 224px;
+  }
+  .melody-grid {
+    grid-template-columns: repeat(2, 105px);
+    gap: 12px;
+  }
+  .melody-flower-btn {
+    height: 92px;
+  }
+  .voucher-top-band {
+    padding: 20px 14px 14px;
+  }
+  .voucher-bottom-band {
+    padding: 16px 14px 18px;
+  }
+  .voucher-title {
+    font-size: 1.95rem;
+  }
+  .voucher-qr-svg {
+    width: 118px;
+    height: 118px;
   }
 }
