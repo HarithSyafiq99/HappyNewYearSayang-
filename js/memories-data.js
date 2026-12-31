@@ -184,9 +184,9 @@ window.LOVE_CONFIG = {
       gameTitle: "Gosok Kad Rahsia 🪙",
       gameInstruction: "Gosok kad berkilat ni guna jari atau mouse sampai nampak isi dekat dalam!",
       memoryTitle: "Sentiasa Ingat Awak",
-      memoryQuote: "“Walaupun masing-masing busy, kepala tetap ingat dekat awak.”",
+      memoryQuote: "“Tiada gambar bulan ni sebab kita LDR huhu, tapi tetap ingat dekat awak.”",
       memoryText:
-        "Bulan September walaupun ada hari kita sibuk dengan urusan masing-masing, tapi langsung tak rasa jauh. Dapat chat atau dengar suara awak kejap pun dah buat hari saya rasa lengkap.",
+        "Bulan September ni memang tiada gambar kita berdua sebab kita LDR huhu. Walaupun jauh dan ada hari kita sibuk dengan urusan masing-masing, langsung tak rasa jauh. Dapat chat atau dengar suara awak kejap pun dah buat hari saya rasa lengkap.",
       hasImage: false,
       image: ""
     },
@@ -202,9 +202,9 @@ window.LOVE_CONFIG = {
       gameTitle: "Pilih Bunga Untuk Awak 💐",
       gameInstruction: "Pilih mana-mana 5 bunga atau reben comel dekat bawah ni!",
       memoryTitle: "Benda Kecil Yang Manis",
-      memoryQuote: "“Benda paling simple pun jadi best bila buat dengan awak.”",
+      memoryQuote: "“Bulan ni pun tiada gambar sebab kita LDR huhu, tapi tetap best dengan awak.”",
       memoryText:
-        "Masuk bulan Oktober, makin banyak memory kelakar dan manis kita kumpul. Saya suka macam mana kita boleh gelak pasal benda-benda random dan sentiasa backup satu sama lain.",
+        "Masuk bulan Oktober, tiada gambar juga sebab kita LDR huhu, tapi tetap banyak memory kelakar dan manis kita kumpul dari jauh. Saya suka macam mana kita boleh gelak pasal benda-benda random dan sentiasa backup satu sama lain.",
       hasImage: false,
       image: ""
     },
@@ -237,9 +237,9 @@ window.LOVE_CONFIG = {
       gameTitle: "Bunga Api Tahun Baru 🎆",
       gameInstruction: "Tekan 6 bintang dekat langit malam tu untuk nyalakan bunga api!",
       memoryTitle: "Masuk Tahun Baru Sama-Sama",
-      memoryQuote: "“Habis satu tahun yang best dengan awak, jom masuk tahun baru pula!”",
+      memoryQuote: "“Tiada gambar bulan ni sebab kita LDR huhu, jom masuk tahun baru sama-sama!”",
       memoryText:
-        "Sampai juga kita dekat penghujung tahun! Dari Januari sampai Disember, tahun ni jadi jauh lagi best sebab ada awak. Happy New Year awak — jom kita buat lagi banyak memory best tahun baru ni! 💖🎆",
+        "Sampai juga kita dekat penghujung tahun! Bulan Disember ni pun tiada gambar kita berdua sebab kita LDR huhu. Tapi dari Januari sampai Disember, tahun ni jadi jauh lagi best sebab ada awak. Happy New Year awak — nanti dah jumpa kita ambil lagi banyak gambar sama-sama tau! 💖🎆",
       hasImage: false,
       image: ""
     }

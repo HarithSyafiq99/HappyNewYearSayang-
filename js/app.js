@@ -671,7 +671,7 @@
         ? `<img src="${escapeAttr(m.image)}" alt="Memory ${escapeAttr(m.month)}" loading="lazy" />`
         : `<div class="month-text-only-preview">
              <div class="text-only-icon">${m.icon} 💌</div>
-             ${isUnlocked ? `<p class="text-only-quote">${escapeHtml(m.memoryQuote)}</p>` : ""}
+             ${isUnlocked ? `<p class="text-only-quote">Tiada gambar sebab kita LDR huhu 🥺💕</p>` : ""}
            </div>`;
 
       const unlockedBtnLabel = hasPhoto ? "📖 Tengok Gambar & Memory" : "💌 Baca Kata-Kata";
