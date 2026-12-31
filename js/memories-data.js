@@ -12,7 +12,6 @@ window.LOVE_CONFIG = {
   memoryYear: 2026,
   partnerName: "Sayang",
   senderName: "Harith",
-  heroBadge: "✨ Khas Untuk Perempuan Paling Istimewa ✨",
   heroTitle: "Happy New Year, Sayangku!",
   heroSubtitle:
     "Terima kasih kerana mewarnai setiap hari dan setiap bulan dengan senyuman paling manis, kasih sayang yang tulus, dan cinta yang tak pernah pudar. Mari kita imbas semula kenangan indah kita sepanjang tahun ini! 🌸💕",

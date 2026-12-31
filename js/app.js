@@ -338,7 +338,6 @@
   // 💌 RENDER TEXTS, KAD UCAPAN & BUNGA BESAR
   // --------------------------------------------------------------------------
   function applyConfigToDOM() {
-    document.getElementById("heroBadge").textContent = config.heroBadge;
     document.getElementById("heroTitle").textContent = config.heroTitle;
     document.getElementById("heroSubtitle").textContent = config.heroSubtitle;
 
