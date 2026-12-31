@@ -94,7 +94,7 @@
   <!-- Cute Bottom Ribbon Pill -->
   <g transform="translate(300, 386)">
     <rect x="-155" y="-22" width="310" height="44" rx="22" fill="#ffffff" opacity="0.92" stroke="#ff3b82" stroke-width="1.5"/>
-    <text x="0" y="-2" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#ff3b82">DISEMBER • SELAMAT TAHUN BARU</text>
-    <text x="0" y="14" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#9c5c78">Menuju Tahun Baru Bersama Sayang ♥</text>
+    <text x="0" y="-2" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#ff3b82">DISEMBER • HAPPY NEW YEAR</text>
+    <text x="0" y="14" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#9c5c78">Masuk Tahun Baru Dengan Awak ♥</text>
   </g>
 </svg>

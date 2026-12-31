@@ -215,7 +215,7 @@ window.MiniGameEngine = (function () {
       { emoji: "🌻", name: "Sunflower" }
     ];
     let count = 0;
-    badgeEl.textContent = `🌸 Bunga Mekar: 0 / 6`;
+    badgeEl.textContent = `🌸 Dah Kembang: 0 / 6`;
 
     const grid = document.createElement("div");
     grid.className = "garden-grid";
@@ -224,7 +224,7 @@ window.MiniGameEngine = (function () {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "flower-bud-btn";
-      btn.innerHTML = `<span class="bud-emoji">🌱</span><span class="bud-lbl">Siram Saya 💧</span>`;
+      btn.innerHTML = `<span class="bud-emoji">🌱</span><span class="bud-lbl">Siram Sini 💧</span>`;
 
       btn.addEventListener("click", () => {
         if (btn.classList.contains("bloomed")) return;
@@ -232,7 +232,7 @@ window.MiniGameEngine = (function () {
         btn.innerHTML = `<span class="bud-emoji">${b.emoji}</span><span class="bud-lbl">${b.name} ♥</span>`;
         count++;
         if (sfx) sfx.playPop(500 + idx * 60);
-        badgeEl.textContent = `🌸 Bunga Mekar: ${count} / 6`;
+        badgeEl.textContent = `🌸 Dah Kembang: ${count} / 6`;
         if (count === blooms.length) triggerWin();
       });
 
@@ -310,14 +310,14 @@ window.MiniGameEngine = (function () {
   // --------------------------------------------------------------------------
   function runPluckPetals(stageEl, badgeEl, triggerWin, sfx) {
     const messages = [
-      "Sayang awak sangat! 💕",
-      "Rindu senyuman awak 🌸",
-      "Perempuan paling comel 🥰",
-      "Hati saya milik awak 💖",
+      "Suka tengok awak senyum 💕",
+      "Terima kasih selalu ada 🌸",
+      "Awak memang comel 🥰",
+      "Seronok bila dengan awak 💖",
       "Selalu buat saya happy ✨",
-      "Manis macam strawberi 🍓",
-      "Terima kasih ada selalu 🌷",
-      "Cinta kita selamanya! 💍"
+      "Jangan merajuk lama-lama 🍓",
+      "Jom makan sedap lagi nanti 🌷",
+      "Happy New Year awak! 🎉"
     ];
     let plucked = 0;
     badgeEl.textContent = `🌼 Kelopak: 0 / 8`;
@@ -327,7 +327,7 @@ window.MiniGameEngine = (function () {
 
     const whisper = document.createElement("div");
     whisper.className = "pluck-whisper";
-    whisper.textContent = "Petik kelopak bunga satu demi satu 🌸";
+    whisper.textContent = "Tekan kelopak bunga ni satu-satu 🌸";
     wrap.appendChild(whisper);
 
     messages.forEach((msg, i) => {
@@ -462,7 +462,7 @@ window.MiniGameEngine = (function () {
 
     const status = document.createElement("div");
     status.className = "melody-status";
-    status.textContent = "Perhatikan bunga yang bercahaya... ✨";
+    status.textContent = "Tengok bunga mana menyala dulu... ✨";
     wrap.appendChild(status);
 
     const grid = document.createElement("div");
@@ -482,18 +482,18 @@ window.MiniGameEngine = (function () {
           if (userStep === sequence.length) {
             accepting = false;
             if (round >= totalRounds) {
-              status.textContent = "Merdu sekali, Sayang! 💖";
+              status.textContent = "Yay betul semua, pandai awak! 💖";
               triggerWin();
             } else {
               round++;
               badgeEl.textContent = `🎶 Pusingan: ${round} / ${totalRounds}`;
-              status.textContent = "Bagus! Sedia untuk rentak kedua... 🎵";
+              status.textContent = "Nice! Tengok urutan kedua pula... 🎵";
               setTimeout(startRound, 800);
             }
           }
         } else {
           accepting = false;
-          status.textContent = "Cuba sekali lagi ikut urutan ya Sayang 🌸";
+          status.textContent = "Eh tersalah sikit, cuba ikut balik urutan ni tau 🌸";
           setTimeout(playSequence, 850);
         }
       });
@@ -524,7 +524,7 @@ window.MiniGameEngine = (function () {
       if (!alive) return;
       accepting = false;
       userStep = 0;
-      status.textContent = "Lihat urutan bunga... 👀";
+      status.textContent = "Tengok urutan bunga ni... 👀";
       sequence.forEach((flowerIdx, step) => {
         setTimeout(() => {
           if (!alive) return;
@@ -533,7 +533,7 @@ window.MiniGameEngine = (function () {
             setTimeout(() => {
               if (!alive) return;
               accepting = true;
-              status.textContent = "Giliran Sayang tekan bunga! 💕";
+              status.textContent = "Okay giliran awak tekan! 💕";
             }, 380);
           }
         }, 480 * (step + 1));
@@ -632,7 +632,7 @@ window.MiniGameEngine = (function () {
 
     const under = document.createElement("div");
     under.className = "scratch-underlay";
-    under.innerHTML = `<div style="font-size:2.8rem">💖🌸💖</div><h4 style="color:#d62f6e;margin-top:6px">I Love You, Sayang!</h4><p style="font-size:0.86rem;color:#7c4860;font-weight:700">Memori September Terbuka ✨</p>`;
+    under.innerHTML = `<div style="font-size:2.8rem">💖🌸💖</div><h4 style="color:#d62f6e;margin-top:6px">Happy New Year, Awak!</h4><p style="font-size:0.86rem;color:#7c4860;font-weight:700">Memory September Dah Buka ✨</p>`;
     wrap.appendChild(under);
 
     const canvas = document.createElement("canvas");
@@ -653,9 +653,9 @@ window.MiniGameEngine = (function () {
     ctx.fillStyle = "#ffffff";
     ctx.font = "bold 17px Quicksand, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("✨ Gosok Di Sini Sayang ✨", 150, 115);
+    ctx.fillText("✨ Gosok Sini Awak ✨", 150, 115);
     ctx.font = "14px Quicksand, sans-serif";
-    ctx.fillText("🌸 Buka Rahsia Cinta 🌸", 150, 142);
+    ctx.fillText("🌸 Tengok Apa Dekat Dalam 🌸", 150, 142);
 
     let isDown = false;
     let moveCount = 0;

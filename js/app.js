@@ -4,7 +4,7 @@
 
 (function () {
   const STORAGE_PROGRESS_KEY = "hny_sayang_unlocked_months_v1";
-  const STORAGE_CUSTOM_KEY = "hny_sayang_custom_config_v1";
+  const STORAGE_CUSTOM_KEY = "hny_awak_custom_config_v2";
   const STORAGE_HUGS_KEY = "hny_sayang_hugs_count_v1";
   const STORAGE_KISSES_KEY = "hny_sayang_bouquet_kisses_v1";
 
@@ -311,7 +311,7 @@
         hEl.textContent = "00";
         mEl.textContent = "00";
         sEl.textContent = "00";
-        headingEl.innerHTML = `🎆 Selamat Tahun Baru ${config.targetYear}, ${escapeHtml(config.partnerName)}! 💖`;
+        headingEl.innerHTML = `🎆 Happy New Year ${config.targetYear}, ${escapeHtml(config.partnerName)}! 💖`;
         if (!celebratedMidnight) {
           celebratedMidnight = true;
           Celebration.celebrateShow(5);
@@ -351,20 +351,20 @@
 
     // Tucked Bouquet 3D Greeting Card
     const bc = config.bouquetTuckedCard || {};
-    document.getElementById("bCardCoverBadge").textContent = bc.coverBadge || "✨ Kad Rahsia Celah Bunga ✨";
+    document.getElementById("bCardCoverBadge").textContent = bc.coverBadge || "✨ Ada kad kecil untuk awak ✨";
     document.getElementById("bCardCoverTitle").textContent = bc.coverTitle || `Untuk ${config.partnerName}`;
     document.getElementById("bCardCoverSub").textContent =
-      bc.coverSub || "Terselit khas di dalam jambangan bunga besar ini 🌸";
+      bc.coverSub || "Saja selit kad ni dekat bunga besar awak 🌸";
     document.getElementById("bCardLeftQuote").textContent =
-      bc.leftQuote || "“Sejambak bunga mekar untuk perempuan yang paling indah di dalam hati saya.”";
+      bc.leftQuote || "“Bunga besar ni khas untuk awak sorang je.”";
     document.getElementById("bCardLeftNote").textContent =
-      bc.leftNote || "Setiap kelopak bunga ini mewakili rasa sayang dan doa saya untuk awak 🌷💕";
+      bc.leftNote || "Harap awak suka bunga ni macam mana saya suka tengok awak happy hari-hari 🌷💕";
     document.getElementById("bCardHeading").textContent =
       bc.heading || `Happy New Year, ${config.partnerName}! 🌸`;
     document.getElementById("bCardMessage").textContent =
       bc.message ||
-      "Surprise Sayang! Saya selitkan kad kecil ini di celah bunga besar ini khas untuk beritahu betapa saya sayangkan awak sepenuh hati! 💖";
-    document.getElementById("bCardFooterSign").textContent = bc.footerSign || "Selamanya milikmu,";
+      "Hai awak! Saja selit kad kecil dekat bunga ni untuk wish Happy New Year dekat awak. Terima kasih sebab selalu ada dengan saya! 💖";
+    document.getElementById("bCardFooterSign").textContent = bc.footerSign || "Daripada,";
     document.getElementById("bCardSenderSign").textContent = `${config.senderName} ♥`;
     document.getElementById("kissStampCount").textContent = String(kissStampCount);
   }
@@ -382,10 +382,10 @@
     const whisperText = document.getElementById("flowerWhisperText");
 
     const stageNames = [
-      "🌱 Tahap Mekar: Kudup Manis (1/4)",
-      "🌷 Tahap Mekar: Mekar Comel (2/4)",
-      "🌸 Tahap Mekar: Mekar Penuh Berseri (3/4)",
-      "💖 Tahap Mekar: Taman Cinta Abadi & Rama-Rama! (4/4)"
+      "🌱 Baru Nak Kembang (1/4)",
+      "🌷 Tengah Kembang (2/4)",
+      "🌸 Dah Kembang Cantik (3/4)",
+      "💖 Dah Kembang Penuh + Rama-Rama! (4/4)"
     ];
 
     function showWhisper(index) {
@@ -404,7 +404,7 @@
         d.classList.toggle("active", idx < bloomLevel);
       });
       if (bloomLevel === 4) {
-        waterBtn.innerHTML = `<span>✨ Bunga Cinta Mekar Sempurna! (Sentuh Lagi 💕)</span>`;
+        waterBtn.innerHTML = `<span>✨ Bunga Dah Kembang Penuh! (Siram Lagi 💕)</span>`;
       }
     }
 
@@ -625,13 +625,15 @@
 
       Celebration.launchHeartBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
       LoveAudio.playChime();
-      showToast(`Cop Love ke-${kissStampCount} dilekatkan pada kad bunga ${config.partnerName}! 💋💖`);
+      showToast(`Cop Love ke-${kissStampCount} dekat kad awak! 💋💖`);
     });
 
-    nextWhisperBtn.addEventListener("click", () => {
-      showWhisper(whisperIdx + 1);
-      LoveAudio.playPop(660);
-    });
+    if (nextWhisperBtn) {
+      nextWhisperBtn.addEventListener("click", () => {
+        showWhisper(whisperIdx + 1);
+        LoveAudio.playPop(660);
+      });
+    }
 
     document.querySelectorAll(".clickable-bloom").forEach((el) => {
       el.addEventListener("click", (e) => {
@@ -669,13 +671,13 @@
           <div class="month-card-top">
             <span class="month-name-pill">${m.icon} ${escapeHtml(m.month)}</span>
             <span class="month-status-tag ${isUnlocked ? "unlocked" : "locked"}">
-              ${isUnlocked ? "💖 Terbuka" : "🔒 Mini Game"}
+              ${isUnlocked ? "💖 Dah Buka" : "🔒 Mini Game"}
             </span>
           </div>
 
           <div class="month-polaroid-box">
             <div class="month-thumb-wrap">
-              <img src="${escapeAttr(m.image)}" alt="Memori ${escapeAttr(m.month)}" loading="lazy" />
+              <img src="${escapeAttr(m.image)}" alt="Memory ${escapeAttr(m.month)}" loading="lazy" />
               ${
                 isUnlocked
                   ? ""
@@ -686,7 +688,7 @@
               }
             </div>
             <div class="month-card-caption">
-              <h3 class="month-card-title">${isUnlocked ? escapeHtml(m.memoryTitle) : `Memori Rahsia ${escapeHtml(m.month)}`}</h3>
+              <h3 class="month-card-title">${isUnlocked ? escapeHtml(m.memoryTitle) : `Memory Bulan ${escapeHtml(m.month)}`}</h3>
               <p class="month-flower-sub">🌷 ${escapeHtml(m.flower)}</p>
             </div>
           </div>
@@ -695,9 +697,9 @@
         <div class="month-card-actions">
           ${
             isUnlocked
-              ? `<button type="button" class="btn-month-view" data-action="view" data-id="${m.id}">📖 Lihat Gambar & Memori</button>
-                 <button type="button" class="btn-month-replay" data-action="play" data-id="${m.id}" title="Main Semula Mini Game">🎮</button>`
-              : `<button type="button" class="btn-month-play" data-action="play" data-id="${m.id}">🎮 Main Mini Game & Buka</button>`
+              ? `<button type="button" class="btn-month-view" data-action="view" data-id="${m.id}">📖 Tengok Gambar & Memory</button>
+                 <button type="button" class="btn-month-replay" data-action="play" data-id="${m.id}" title="Main Semula Game">🎮</button>`
+              : `<button type="button" class="btn-month-play" data-action="play" data-id="${m.id}">🎮 Main Game & Buka</button>`
           }
         </div>
       `;
@@ -732,13 +734,13 @@
     const finaleBtn = document.getElementById("grandFinaleBtn");
 
     if (count === total) {
-      sub.textContent = "Tahniah Sayangku! Kesemua 12 bulan memori cinta kita telah lengkap dibuka! 👑💖";
+      sub.textContent = "Yay! Semua 12 bulan memory kita dah siap buka! 👑💖";
       finaleBtn.classList.remove("hidden");
     } else if (count > 0) {
-      sub.textContent = `Yay! Lagi ${total - count} bulan untuk membuka kejutan rahsia Tahun Baru 12/12! 🌸`;
+      sub.textContent = `Nice! Lagi ${total - count} bulan je lagi untuk buka semua 12 memory kita! 🌸`;
       finaleBtn.classList.add("hidden");
     } else {
-      sub.textContent = "Main mini game pada mana-mana bulan di bawah untuk membuka gambar & kenangan kita!";
+      sub.textContent = "Main mana-mana game dekat bawah ni untuk buka gambar & memory kita!";
       finaleBtn.classList.add("hidden");
     }
   }
@@ -776,7 +778,7 @@
         openMemoryModal(m.id, true);
 
         if (!wasAllUnlocked && unlockedMonths.size === config.months.length) {
-          showToast("👑 Kejutan Istimewa 12/12 Bulan Telah Terbuka! 🎆");
+          showToast("👑 Yay semua 12 bulan dah siap buka! 🎆");
         }
       },
       LoveAudio
@@ -796,11 +798,11 @@
 
     const banner = document.getElementById("memoryUnlockedBanner");
     banner.textContent = justUnlocked
-      ? `✨ Tahniah ${config.partnerName}! Gambar & Memori Bulan ${m.month} Telah Terbuka! ✨`
-      : `💖 Kenangan Manis Bulan ${m.month} Kita 💖`;
+      ? `✨ Yay! Gambar & Memory Bulan ${m.month} Dah Buka! ✨`
+      : `💖 Memory Bulan ${m.month} Kita 💖`;
 
     document.getElementById("memoryModalImg").src = m.image;
-    document.getElementById("memoryModalImg").alt = `Gambar Memori ${m.month}`;
+    document.getElementById("memoryModalImg").alt = `Gambar Memory ${m.month}`;
     document.getElementById("memoryModalDateLabel").textContent = m.dateLabel;
     document.getElementById("memoryModalFlowerTag").textContent = `🌷 ${m.flower}`;
     document.getElementById("memoryModalTitle").textContent = m.memoryTitle;
@@ -810,11 +812,11 @@
     const nextBtn = document.getElementById("nextMonthBtn");
     if (monthId < 12) {
       const nextM = config.months.find((x) => x.id === monthId + 1);
-      nextBtn.innerHTML = `<span>${unlockedMonths.has(nextM.id) ? "Memori" : "Main"} ${escapeHtml(nextM.month)} 🌸 &rarr;</span>`;
+      nextBtn.innerHTML = `<span>${unlockedMonths.has(nextM.id) ? "Tengok" : "Main"} ${escapeHtml(nextM.month)} 🌸 &rarr;</span>`;
     } else if (unlockedMonths.size === 12) {
-      nextBtn.innerHTML = `<span>👑 Buka Kejutan 12/12!</span>`;
+      nextBtn.innerHTML = `<span>👑 Tengok Semua 12 Bulan!</span>`;
     } else {
-      nextBtn.innerHTML = `<span>Selesai & Tutup 💕</span>`;
+      nextBtn.innerHTML = `<span>Okay Siap 💕</span>`;
     }
 
     document.getElementById("memoryModal").classList.remove("hidden");
@@ -898,7 +900,7 @@
     });
 
     document.getElementById("saveCustomizerBtn").addEventListener("click", () => {
-      config.partnerName = partnerIn.value.trim() || "Sayang";
+      config.partnerName = partnerIn.value.trim() || "Awak";
       config.senderName = senderIn.value.trim() || "Harith";
       config.heroTitle = `Happy New Year, ${config.partnerName}!`;
       if (!config.bouquetTuckedCard) config.bouquetTuckedCard = {};
@@ -1055,8 +1057,8 @@
       const btn = document.getElementById("musicToggleBtn");
       btn.classList.toggle("playing", isPlaying);
       document.getElementById("musicIcon").textContent = isPlaying ? "🎶" : "🎵";
-      document.getElementById("musicLabel").textContent = isPlaying ? "Muzik ON" : "Muzik";
-      showToast(isPlaying ? "Muzik Kotak Cinta Dimainkan 🎶💕" : "Muzik Dihentikan 🎵");
+      document.getElementById("musicLabel").textContent = isPlaying ? "Lagu ON" : "Lagu";
+      showToast(isPlaying ? "Lagu ON 🎶💕" : "Lagu OFF 🎵");
     });
 
     document.getElementById("celebrateNowBtn").addEventListener("click", () => {
