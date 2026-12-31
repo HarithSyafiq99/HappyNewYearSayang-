@@ -26,14 +26,7 @@
   const LoveAudio = (function () {
     let ctx = null;
     let musicPlaying = false;
-    let musicTimer = null;
-    let noteStep = 0;
-
-    // Sweet dreamy music-box lullaby progression (F major / D minor pastel romance)
-    const melodyNotes = [
-      523.25, 659.25, 783.99, 1046.5, 880.0, 783.99, 659.25, 587.33,
-      523.25, 587.33, 698.46, 880.0, 783.99, 698.46, 659.25, 523.25
-    ];
+    let userManuallyStopped = false;
 
     function ensureCtx() {
       if (!ctx) {
@@ -80,26 +73,54 @@
       });
     }
 
+    function syncMusicButton(playing) {
+      const btn = document.getElementById("musicToggleBtn");
+      const icon = document.getElementById("musicIcon");
+      const label = document.getElementById("musicLabel");
+      if (btn) btn.classList.toggle("playing", playing);
+      if (icon) icon.textContent = playing ? "🎶" : "🎵";
+      if (label) label.textContent = playing ? "Lagu ON" : "Lagu";
+    }
+
+    function startMusic(isAuto = false) {
+      if (isAuto && (musicPlaying || userManuallyStopped)) return false;
+      const audio = document.getElementById("bgMusicAudio");
+      if (!audio) return false;
+      audio.volume = 0.55;
+      const p = audio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          musicPlaying = true;
+          syncMusicButton(true);
+        }).catch(() => {});
+      } else {
+        musicPlaying = true;
+        syncMusicButton(true);
+      }
+      return true;
+    }
+
     function toggleMusic() {
       ensureCtx();
-      musicPlaying = !musicPlaying;
+      const audio = document.getElementById("bgMusicAudio");
+      if (!audio) return false;
+
       if (musicPlaying) {
-        musicTimer = setInterval(() => {
-          const freq = melodyNotes[noteStep % melodyNotes.length];
-          playTone(freq, 0.65, 0.05, "sine");
-          if (noteStep % 4 === 0) {
-            playTone(freq / 2, 0.9, 0.03, "triangle");
-          }
-          noteStep++;
-        }, 430);
-      } else if (musicTimer) {
-        clearInterval(musicTimer);
-        musicTimer = null;
+        audio.pause();
+        musicPlaying = false;
+        userManuallyStopped = true;
+        syncMusicButton(false);
+      } else {
+        userManuallyStopped = false;
+        audio.volume = 0.55;
+        audio.play().catch(() => {});
+        musicPlaying = true;
+        syncMusicButton(true);
       }
       return musicPlaying;
     }
 
-    return { playPop, playChime, playWin, toggleMusic };
+    return { playPop, playChime, playWin, startMusic, toggleMusic };
   })();
 
   // --------------------------------------------------------------------------
@@ -1176,14 +1197,19 @@
 
   // Global Modal & Button Listeners
   function initGlobalEvents() {
-    document.getElementById("musicToggleBtn").addEventListener("click", () => {
+    document.getElementById("musicToggleBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
       const isPlaying = LoveAudio.toggleMusic();
-      const btn = document.getElementById("musicToggleBtn");
-      btn.classList.toggle("playing", isPlaying);
-      document.getElementById("musicIcon").textContent = isPlaying ? "🎶" : "🎵";
-      document.getElementById("musicLabel").textContent = isPlaying ? "Lagu ON" : "Lagu";
       showToast(isPlaying ? "Lagu ON 🎶💕" : "Lagu OFF 🎵");
     });
+
+    // Auto-start song gently on first user interaction (browser autoplay policy)
+    const autoPlayOnce = (e) => {
+      if (e.target && e.target.closest && e.target.closest("#musicToggleBtn")) return;
+      LoveAudio.startMusic(true);
+      document.removeEventListener("pointerdown", autoPlayOnce);
+    };
+    document.addEventListener("pointerdown", autoPlayOnce, { passive: true });
 
     document.getElementById("celebrateNowBtn").addEventListener("click", () => {
       Celebration.celebrateShow(5);
