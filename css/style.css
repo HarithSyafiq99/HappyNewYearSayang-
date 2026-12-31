@@ -320,7 +320,13 @@ body::before {
    1. HERO SECTION
    ========================================================================== */
 .hero-section {
-  padding: 26px 0 42px;
+  padding: 58px 0 42px;
+}
+
+.btn-secondary-love.playing {
+  background: linear-gradient(135deg, #ff6b9d, #f04382);
+  color: #ffffff;
+  border-color: #f04382;
 }
 
 .hero-card {

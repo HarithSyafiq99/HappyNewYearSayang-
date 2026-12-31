@@ -20,31 +20,6 @@
   <!-- Celebration Fireworks & Confetti Canvas -->
   <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
 
-  <!-- Cute Floating Navigation Bar -->
-  <header class="top-nav-wrap">
-    <nav class="top-nav glass-pill" aria-label="Navigasi Utama">
-      <a href="#hero" class="brand-chip">
-        <span class="brand-icon">🌸</span>
-        <span class="brand-text">Sayangku <span class="heart-beat">♥</span></span>
-      </a>
-      <div class="nav-links">
-        <a href="#kad-ucapan">💌 Kad Ucapan</a>
-        <a href="#bunga-besar">💐 Bunga Besar</a>
-        <a href="#memori-bulanan">🗓️ 12 Bulan</a>
-      </div>
-      <div class="nav-actions">
-        <button id="musicToggleBtn" class="icon-pill-btn" type="button" title="Muzik Kotak Cinta">
-          <span id="musicIcon">🎵</span>
-          <span class="btn-label-sm" id="musicLabel">Muzik</span>
-        </button>
-        <button id="openCustomizerBtn" class="icon-pill-btn subtle" type="button" title="Tukar Gambar, Nama & Memori">
-          <span>✏️</span>
-          <span class="btn-label-sm">Edit</span>
-        </button>
-      </div>
-    </nav>
-  </header>
-
   <main>
     <!-- ================================================================== -->
     <!-- 1. HERO SECTION: HAPPY NEW YEAR SAYANG                             -->
@@ -97,14 +72,18 @@
 
         <!-- Hero CTA Buttons -->
         <div class="hero-cta-group">
-          <a href="#kad-ucapan" class="btn-primary-love">
-            <span>💌 Buka Kad Ucapan Cinta</span>
+          <a href="#bunga-besar" class="btn-primary-love">
+            <span>💐 Bunga Besar & Kad Ucapan</span>
           </a>
-          <a href="#bunga-besar" class="btn-secondary-love">
-            <span>💐 Ambil Bunga Besar</span>
+          <a href="#memori-bulanan" class="btn-secondary-love">
+            <span>🗓️ Memori 12 Bulan</span>
           </a>
           <button id="celebrateNowBtn" type="button" class="btn-sparkle-love">
             <span>🎆 Bunga Api Cinta!</span>
+          </button>
+          <button id="musicToggleBtn" type="button" class="btn-secondary-love" title="Muzik Kotak Cinta">
+            <span id="musicIcon">🎵</span>
+            <span id="musicLabel">Muzik</span>
           </button>
         </div>
 
@@ -117,80 +96,7 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- 2. KAD UCAPAN INTERAKTIF (3D ENVELOPE & LOVE LETTER)               -->
-    <!-- ================================================================== -->
-    <section id="kad-ucapan" class="section-block container">
-      <div class="section-header">
-        <span class="section-pill">💌 Surat Cinta Tahun Baru</span>
-        <h2 class="section-title">Kad Ucapan Khas Buat <span class="partner-name-slot">Sayang</span></h2>
-        <p class="section-desc">Tekan meterai hati pada sampul surat merah jambu ini untuk membaca isi hati saya buat awak 🌸</p>
-      </div>
-
-      <div class="greeting-stage">
-        <!-- Interactive Envelope Container -->
-        <div id="envelopeWrapper" class="envelope-wrapper" role="button" tabindex="0" aria-expanded="false" aria-label="Buka sampul kad ucapan">
-          <div class="envelope-back"></div>
-
-          <!-- Sliding Letter Peek -->
-          <div class="envelope-letter-preview">
-            <div class="preview-lace"></div>
-            <p class="preview-script">Selamat Tahun Baru, Sayangku...</p>
-            <span class="preview-hint">✨ Tekan untuk buka penuh ✨</span>
-          </div>
-
-          <!-- Front Pocket & Animated Top Flap -->
-          <div class="envelope-pocket"></div>
-          <div class="envelope-flap"></div>
-
-          <!-- Pulsing Heart Wax Seal -->
-          <div class="wax-seal" id="waxSealBtn">
-            <span class="wax-heart">♥</span>
-          </div>
-
-          <div class="envelope-tag" id="envelopeTagText">Untuk Cinta Hatiku 💌</div>
-        </div>
-
-        <!-- Full Expanded Lace Greeting Card (Revealed on Open) -->
-        <article id="fullGreetingCard" class="full-greeting-card hidden" aria-live="polite">
-          <div class="card-ribbon-header">
-            <span class="pressed-flower">🌸</span>
-            <span class="card-year-chip">Happy New Year <span class="target-year-slot">2027</span></span>
-            <span class="pressed-flower">🌷</span>
-          </div>
-
-          <h3 class="card-salutation" id="cardSalutation">Buat Sayangku Yang Paling Comel & Manis,</h3>
-
-          <div class="card-body-text" id="cardParagraphs">
-            <!-- Populated dynamically from LOVE_CONFIG -->
-          </div>
-
-          <div class="card-wishes-box">
-            <div class="wishes-box-title">✨ Doa & Harapan Kita Tahun Ini ✨</div>
-            <div class="wishes-pills-grid" id="cardWishesPills">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
-
-          <div class="card-footer-sign">
-            <p class="sign-off" id="cardSignOff">Dengan sepenuh cinta & kasih sayang,</p>
-            <p class="signature-script" id="cardSignature">Sayangmu ♥</p>
-          </div>
-
-          <div class="card-interactive-actions">
-            <button id="sendHugBtn" type="button" class="btn-primary-love">
-              <span>🤗 Hantar Pelukan & Love</span>
-              <span class="hug-counter-badge" id="hugCounterBadge">0 💕</span>
-            </button>
-            <button id="closeCardBtn" type="button" class="btn-secondary-love">
-              <span>💌 Simpan Semula Dalam Sampul</span>
-            </button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ================================================================== -->
-    <!-- 3. BUNGA BESAR INTERAKTIF (GIANT BLOOMING BOUQUET FOR SAYANG)      -->
+    <!-- 2. BUNGA BESAR INTERAKTIF (GIANT BLOOMING BOUQUET FOR SAYANG)      -->
     <!-- ================================================================== -->
     <section id="bunga-besar" class="section-block container">
       <div class="section-header">
@@ -518,6 +424,9 @@
         Selamat Tahun Baru <span class="target-year-slot">2027</span>, <span class="partner-name-slot">Sayang</span>! Semoga cinta kita terus mekar selamanya.
       </p>
       <p class="footer-credit">Dibuat khas dengan sepenuh hati & cinta oleh <span id="footerSenderName">Harith</span> ♥</p>
+      <div style="margin-top: 10px;">
+        <button id="openCustomizerBtn" type="button" class="btn-text-subtle">✏️ Ubah Gambar, Nama & Memori</button>
+      </div>
     </div>
   </footer>
 

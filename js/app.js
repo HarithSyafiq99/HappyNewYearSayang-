@@ -350,23 +350,6 @@
     });
     document.getElementById("footerSenderName").textContent = config.senderName;
 
-    // Greeting Card
-    const gc = config.greetingCard;
-    document.getElementById("envelopeTagText").textContent = gc.envelopeTag;
-    document.getElementById("cardSalutation").textContent = gc.salutation;
-
-    const pWrap = document.getElementById("cardParagraphs");
-    pWrap.innerHTML = gc.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
-
-    const pillsWrap = document.getElementById("cardWishesPills");
-    pillsWrap.innerHTML = gc.wishesPills
-      .map((w) => `<span class="wish-pill-item">${escapeHtml(w)}</span>`)
-      .join("");
-
-    document.getElementById("cardSignOff").textContent = gc.signOff;
-    document.getElementById("cardSignature").textContent = `Sayangmu, ${config.senderName} ♥`;
-    document.getElementById("hugCounterBadge").textContent = `${hugCount} 💕`;
-
     // Tucked Bouquet 3D Greeting Card
     const bc = config.bouquetTuckedCard || {};
     document.getElementById("bCardCoverBadge").textContent = bc.coverBadge || "✨ Kad Rahsia Celah Bunga ✨";
@@ -385,48 +368,6 @@
     document.getElementById("bCardFooterSign").textContent = bc.footerSign || "Selamanya milikmu,";
     document.getElementById("bCardSenderSign").textContent = `${config.senderName} ♥`;
     document.getElementById("kissStampCount").textContent = String(kissStampCount);
-  }
-
-  function initGreetingCard() {
-    const env = document.getElementById("envelopeWrapper");
-    const fullCard = document.getElementById("fullGreetingCard");
-    const closeBtn = document.getElementById("closeCardBtn");
-    const hugBtn = document.getElementById("sendHugBtn");
-
-    function openEnvelope() {
-      if (env.classList.contains("is-open")) return;
-      env.classList.add("is-open");
-      env.setAttribute("aria-expanded", "true");
-      LoveAudio.playChime();
-      setTimeout(() => {
-        fullCard.classList.remove("hidden");
-        fullCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }, 450);
-    }
-
-    env.addEventListener("click", openEnvelope);
-    env.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openEnvelope();
-      }
-    });
-
-    closeBtn.addEventListener("click", () => {
-      fullCard.classList.add("hidden");
-      env.classList.remove("is-open");
-      env.setAttribute("aria-expanded", "false");
-      LoveAudio.playPop(480);
-    });
-
-    hugBtn.addEventListener("click", (e) => {
-      hugCount++;
-      localStorage.setItem(STORAGE_HUGS_KEY, String(hugCount));
-      document.getElementById("hugCounterBadge").textContent = `${hugCount} 💕`;
-      Celebration.launchHeartBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
-      LoveAudio.playChime();
-      showToast(`Pelukan hangat & ${hugCount}x Love dihantar kepada ${config.partnerName}! 🤗💖`);
-    });
   }
 
   // --------------------------------------------------------------------------
@@ -1197,7 +1138,6 @@
     initAmbientPetals();
     initCursorHearts();
     initCountdown();
-    initGreetingCard();
     initGiantFlower();
     renderMonthsGrid();
     initCustomizer();
