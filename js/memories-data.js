@@ -187,7 +187,8 @@ window.LOVE_CONFIG = {
       memoryQuote: "“Walaupun masing-masing busy, kepala tetap ingat dekat awak.”",
       memoryText:
         "Bulan September walaupun ada hari kita sibuk dengan urusan masing-masing, tapi langsung tak rasa jauh. Dapat chat atau dengar suara awak kejap pun dah buat hari saya rasa lengkap.",
-      image: "assets/memories/09-september.svg"
+      hasImage: false,
+      image: ""
     },
     {
       id: 10,
@@ -204,7 +205,8 @@ window.LOVE_CONFIG = {
       memoryQuote: "“Benda paling simple pun jadi best bila buat dengan awak.”",
       memoryText:
         "Masuk bulan Oktober, makin banyak memory kelakar dan manis kita kumpul. Saya suka macam mana kita boleh gelak pasal benda-benda random dan sentiasa backup satu sama lain.",
-      image: "assets/memories/10-oktober.svg"
+      hasImage: false,
+      image: ""
     },
     {
       id: 11,
@@ -237,8 +239,9 @@ window.LOVE_CONFIG = {
       memoryTitle: "Masuk Tahun Baru Sama-Sama",
       memoryQuote: "“Habis satu tahun yang best dengan awak, jom masuk tahun baru pula!”",
       memoryText:
-        "Sampai juga kita dekat penghujung tahun! Dari Januari sampai Disember, tahun ni jadi jauh lagi best sebab ada awak. Happy New Year awak — jom kita buat lagi banyak gambar comel dan memory best tahun baru ni! 💖🎆",
-      image: "assets/memories/12-disember.svg"
+        "Sampai juga kita dekat penghujung tahun! Dari Januari sampai Disember, tahun ni jadi jauh lagi best sebab ada awak. Happy New Year awak — jom kita buat lagi banyak memory best tahun baru ni! 💖🎆",
+      hasImage: false,
+      image: ""
     }
   ]
 };

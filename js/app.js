@@ -663,8 +663,18 @@
 
     config.months.forEach((m) => {
       const isUnlocked = unlockedMonths.has(m.id);
+      const hasPhoto = Boolean(m.image && m.hasImage !== false);
       const card = document.createElement("article");
-      card.className = `month-card ${isUnlocked ? "is-unlocked" : "is-locked"}`;
+      card.className = `month-card ${isUnlocked ? "is-unlocked" : "is-locked"} ${hasPhoto ? "" : "is-text-only"}`;
+
+      const thumbContent = hasPhoto
+        ? `<img src="${escapeAttr(m.image)}" alt="Memory ${escapeAttr(m.month)}" loading="lazy" />`
+        : `<div class="month-text-only-preview">
+             <div class="text-only-icon">${m.icon} 💌</div>
+             ${isUnlocked ? `<p class="text-only-quote">${escapeHtml(m.memoryQuote)}</p>` : ""}
+           </div>`;
+
+      const unlockedBtnLabel = hasPhoto ? "📖 Tengok Gambar & Memory" : "💌 Baca Kata-Kata";
 
       card.innerHTML = `
         <div>
@@ -677,7 +687,7 @@
 
           <div class="month-polaroid-box">
             <div class="month-thumb-wrap">
-              <img src="${escapeAttr(m.image)}" alt="Memory ${escapeAttr(m.month)}" loading="lazy" />
+              ${thumbContent}
               ${
                 isUnlocked
                   ? ""
@@ -697,7 +707,7 @@
         <div class="month-card-actions">
           ${
             isUnlocked
-              ? `<button type="button" class="btn-month-view" data-action="view" data-id="${m.id}">📖 Tengok Gambar & Memory</button>
+              ? `<button type="button" class="btn-month-view" data-action="view" data-id="${m.id}">${unlockedBtnLabel}</button>
                  <button type="button" class="btn-month-replay" data-action="play" data-id="${m.id}" title="Main Semula Game">🎮</button>`
               : `<button type="button" class="btn-month-play" data-action="play" data-id="${m.id}">🎮 Main Game & Buka</button>`
           }
@@ -796,13 +806,32 @@
     if (!m) return;
     activeMonthId = monthId;
 
+    const hasPhoto = Boolean(m.image && m.hasImage !== false);
+    const modalCard = document.querySelector("#memoryModal .memory-modal-card");
+    const polaroidFrame = document.querySelector("#memoryModal .polaroid-frame");
+    const modalGrid = document.querySelector("#memoryModal .memory-modal-grid");
     const banner = document.getElementById("memoryUnlockedBanner");
-    banner.textContent = justUnlocked
-      ? `✨ Yay! Gambar & Memory Bulan ${m.month} Dah Buka! ✨`
-      : `💖 Memory Bulan ${m.month} Kita 💖`;
+    const imgEl = document.getElementById("memoryModalImg");
 
-    document.getElementById("memoryModalImg").src = m.image;
-    document.getElementById("memoryModalImg").alt = `Gambar Memory ${m.month}`;
+    if (hasPhoto) {
+      polaroidFrame.classList.remove("hidden");
+      modalGrid.classList.remove("text-only-mode");
+      modalCard.classList.remove("text-only-card");
+      imgEl.src = m.image;
+      imgEl.alt = `Gambar Memory ${m.month}`;
+      banner.textContent = justUnlocked
+        ? `✨ Yay! Gambar & Memory Bulan ${m.month} Dah Buka! ✨`
+        : `💖 Memory Bulan ${m.month} Kita 💖`;
+    } else {
+      polaroidFrame.classList.add("hidden");
+      modalGrid.classList.add("text-only-mode");
+      modalCard.classList.add("text-only-card");
+      imgEl.removeAttribute("src");
+      banner.textContent = justUnlocked
+        ? `✨ Yay! Kata-Kata Bulan ${m.month} Dah Buka! ✨`
+        : `💌 Kata-Kata Bulan ${m.month} Untuk Awak 💌`;
+    }
+
     document.getElementById("memoryModalDateLabel").textContent = m.dateLabel;
     document.getElementById("memoryModalFlowerTag").textContent = `🌷 ${m.flower}`;
     document.getElementById("memoryModalTitle").textContent = m.memoryTitle;
@@ -830,13 +859,17 @@
   function openFinaleModal() {
     const collage = document.getElementById("finaleCollageGrid");
     collage.innerHTML = config.months
-      .map(
-        (m) => `
+      .map((m) => {
+        const hasPhoto = Boolean(m.image && m.hasImage !== false);
+        const visual = hasPhoto
+          ? `<img src="${escapeAttr(m.image)}" alt="${escapeAttr(m.month)}" />`
+          : `<div class="finale-mini-text-only"><span>${m.icon}</span><small>Kata-Kata</small></div>`;
+        return `
       <div class="finale-mini-card">
-        <img src="${escapeAttr(m.image)}" alt="${escapeAttr(m.month)}" />
+        ${visual}
         <span>${escapeHtml(m.shortMonth)} ♥</span>
-      </div>`
-      )
+      </div>`;
+      })
       .join("");
 
     document.getElementById("finaleModal").classList.remove("hidden");
@@ -867,11 +900,12 @@
     function populateMonthFields() {
       const m = config.months.find((x) => x.id === Number(monthSel.value));
       if (!m) return;
+      const imgStr = m.image || "";
       titleIn.value = m.memoryTitle;
       quoteIn.value = m.memoryQuote;
       textIn.value = m.memoryText;
-      imgPathIn.value = m.image.startsWith("data:") ? "(Gambar dimuat naik)" : m.image;
-      imgPathIn.dataset.rawData = m.image.startsWith("data:") ? m.image : "";
+      imgPathIn.value = imgStr.startsWith("data:") ? "(Gambar dimuat naik)" : imgStr;
+      imgPathIn.dataset.rawData = imgStr.startsWith("data:") ? imgStr : "";
       fileIn.value = "";
     }
 
@@ -916,8 +950,10 @@
         m.memoryText = textIn.value.trim() || m.memoryText;
         if (imgPathIn.dataset.rawData && imgPathIn.value.startsWith("(Gambar")) {
           m.image = imgPathIn.dataset.rawData;
+          m.hasImage = true;
         } else if (imgPathIn.value.trim() && !imgPathIn.value.startsWith("(Gambar")) {
           m.image = imgPathIn.value.trim();
+          m.hasImage = true;
         }
       }
 
@@ -986,7 +1022,9 @@
             target.memoryTitle = pm.memoryTitle || target.memoryTitle;
             target.memoryQuote = pm.memoryQuote || target.memoryQuote;
             target.memoryText = pm.memoryText || target.memoryText;
-            target.image = pm.image || target.image;
+            if (target.hasImage !== false) {
+              target.image = pm.image || target.image;
+            }
           }
         });
       }

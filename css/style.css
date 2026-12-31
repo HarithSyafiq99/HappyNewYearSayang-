@@ -2400,6 +2400,78 @@ body::before {
   line-height: 1.75;
 }
 
+.month-text-only-preview {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #fff5f9 0%, #ffe6f2 55%, #f7ebff 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  text-align: center;
+  gap: 6px;
+}
+
+.text-only-icon {
+  font-size: 2rem;
+}
+
+.text-only-quote {
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--rose-600);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.memory-modal-card.text-only-card {
+  width: min(600px, 100%);
+}
+
+.memory-modal-grid.text-only-mode {
+  grid-template-columns: 1fr;
+  text-align: center;
+}
+
+.memory-modal-grid.text-only-mode .memory-quote {
+  border-left: none;
+  border-radius: 16px;
+  border: 1.5px dashed var(--rose-300);
+}
+
+.memory-modal-grid.text-only-mode .memory-modal-actions {
+  justify-content: center;
+}
+
+.finale-mini-text-only {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #fff0f6, #f5e6ff);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--rose-600);
+}
+
+.finale-mini-text-only span {
+  font-size: 1.45rem;
+  margin-top: 0;
+}
+
+.finale-mini-text-only small {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
 .memory-modal-actions {
   display: flex;
   flex-wrap: wrap;
