@@ -1242,6 +1242,27 @@
     document.getElementById("finaleFireworksBtn").addEventListener("click", () => {
       Celebration.celebrateShow(6);
     });
+    document.getElementById("nextSurpriseBtn").addEventListener("click", () => {
+      document.getElementById("finaleModal").classList.add("hidden");
+      const expiryEl = document.getElementById("voucherExpiryPill");
+      const expiryTime = new Date("2027-01-01T23:59:59+08:00").getTime();
+      if (Date.now() > expiryTime) {
+        expiryEl.classList.add("expired");
+        expiryEl.innerHTML = `⏰ Tamat Tempoh: <strong>11:59 Malam • 1/1/2027</strong>`;
+      } else {
+        expiryEl.classList.remove("expired");
+        expiryEl.innerHTML = `⏰ Sah sehingga: <strong>11:59 Malam • 1/1/2027</strong>`;
+      }
+      document.getElementById("voucherModal").classList.remove("hidden");
+      Celebration.celebrateShow(3);
+    });
+    document.getElementById("closeVoucherModalBtn").addEventListener("click", () => {
+      document.getElementById("voucherModal").classList.add("hidden");
+    });
+    document.getElementById("backToFinaleBtn").addEventListener("click", () => {
+      document.getElementById("voucherModal").classList.add("hidden");
+      openFinaleModal();
+    });
 
     // Close backdrop on outside click or Escape key
     document.querySelectorAll(".modal-backdrop").forEach((bd) => {
@@ -1260,6 +1281,7 @@
         closeMemoryModal();
         if (closeBouquetCardFn) closeBouquetCardFn();
         document.getElementById("finaleModal").classList.add("hidden");
+        document.getElementById("voucherModal").classList.add("hidden");
         document.getElementById("customizerModal").classList.add("hidden");
       }
     });
