@@ -85,7 +85,7 @@
   <!-- Cute Bottom Ribbon Pill -->
   <g transform="translate(300, 386)">
     <rect x="-155" y="-22" width="310" height="44" rx="22" fill="#ffffff" opacity="0.92" stroke="#f0568c" stroke-width="1.5"/>
-    <text x="0" y="-2" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#f0568c">MEI • JALAN & MAKAN</text>
+    <text x="0" y="-2" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#f0568c">MEI • JALAN &amp; MAKAN</text>
     <text x="0" y="14" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#9c5c78">Makan Sedap Sama-Sama ♥</text>
   </g>
 </svg>
