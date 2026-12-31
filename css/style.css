@@ -2294,13 +2294,15 @@ body::before {
 
 .memory-modal-grid {
   display: grid;
-  grid-template-columns: 1fr 1.08fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   gap: 28px;
   align-items: center;
 }
 
 .polaroid-frame {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
   background: #ffffff;
   padding: 16px 16px 22px;
   border-radius: 14px;
