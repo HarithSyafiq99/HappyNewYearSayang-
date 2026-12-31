@@ -8,11 +8,18 @@
   const STORAGE_HUGS_KEY = "hny_sayang_hugs_count_v1";
   const STORAGE_KISSES_KEY = "hny_sayang_bouquet_kisses_v1";
 
+  // Always start fresh on every page load / refresh (clear old saved progress)
+  try {
+    localStorage.removeItem(STORAGE_PROGRESS_KEY);
+    localStorage.removeItem(STORAGE_HUGS_KEY);
+    localStorage.removeItem(STORAGE_KISSES_KEY);
+  } catch (_) {}
+
   // Merge user custom overrides (from localStorage) on top of LOVE_CONFIG
   const config = loadMergedConfig();
-  let unlockedMonths = loadUnlockedSet();
-  let hugCount = Number(localStorage.getItem(STORAGE_HUGS_KEY) || 0);
-  let kissStampCount = Number(localStorage.getItem(STORAGE_KISSES_KEY) || 0);
+  let unlockedMonths = new Set();
+  let hugCount = 0;
+  let kissStampCount = 0;
   let activeMonthId = null;
   let activeGalleryItems = [];
   let activeGalleryIndex = 0;
@@ -635,7 +642,6 @@
     stampKissBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       kissStampCount++;
-      localStorage.setItem(STORAGE_KISSES_KEY, String(kissStampCount));
       document.getElementById("kissStampCount").textContent = String(kissStampCount);
 
       if (kissStampsBox.children.length >= 8) {
@@ -1140,16 +1146,11 @@
   }
 
   function loadUnlockedSet() {
-    try {
-      const arr = JSON.parse(localStorage.getItem(STORAGE_PROGRESS_KEY) || "[]");
-      return new Set(Array.isArray(arr) ? arr : []);
-    } catch (_) {
-      return new Set();
-    }
+    return new Set();
   }
 
   function saveUnlockedSet() {
-    localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(Array.from(unlockedMonths)));
+    // Intentionally not persisted so every refresh starts fresh
   }
 
   function resizeImageFile(file, maxDim, quality, callback) {
