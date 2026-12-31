@@ -44,6 +44,18 @@ window.LOVE_CONFIG = {
     "I love you more than words can ever say, Sayangku! 💖"
   ],
 
+  bouquetTuckedCard: {
+    coverBadge: "✨ Kad Rahsia Celah Bunga ✨",
+    coverTitle: "Untuk Cinta Hatiku",
+    coverSub: "Terselit khas di dalam jambangan bunga besar ini 🌸",
+    leftQuote: "“Sejambak bunga mekar untuk perempuan yang paling mekar indah di dalam hati saya.”",
+    leftNote: "Setiap kelopak bunga ini mewakili rasa sayang, rindu, dan doa saya untuk awak setiap hari 🌷💕",
+    heading: "Happy New Year, Sayangku! 🌸",
+    message:
+      "Surprise Sayang! 💌 Saya selitkan kad kecil ini di celah-celah bunga besar ini khas untuk awak. Terima kasih sebab sentiasa jadi penyejuk mata dan penenang hati saya. Semoga di tahun baru ini, senyuman manis awak terus mekar seindah jambangan bunga ini. Saya janji akan sentiasa jaga dan sayangi awak sepenuh hati! 💖✨",
+    footerSign: "Selamanya milikmu,"
+  },
+
   months: [
     {
       id: 1,

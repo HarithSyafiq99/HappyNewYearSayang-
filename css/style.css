@@ -134,6 +134,7 @@ body::before {
   font-weight: 800;
   color: var(--rose-600);
   font-size: 1.05rem;
+  white-space: nowrap;
 }
 
 .heart-beat {
@@ -155,6 +156,7 @@ body::before {
   font-size: 0.92rem;
   padding: 7px 14px;
   border-radius: 999px;
+  white-space: nowrap;
   transition: all 0.25s ease;
 }
 
@@ -747,7 +749,490 @@ body::before {
 
 /* Giant Center Flower Bloom Progression (Levels 1 to 4) */
 .giant-center-flower .petal-ring {
-  transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+  transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.65s ease;
+}
+.giant-center-flower .inner-ring { transition-delay: 0s; }
+.giant-center-flower .mid-ring   { transition-delay: 0.09s; }
+.giant-center-flower .outer-ring { transition-delay: 0.18s; }
+
+/* Watering Droplets Layer & Bouquet Rustle */
+.water-droplets-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 8;
+}
+
+.water-drop-particle {
+  position: absolute;
+  font-size: 1.35rem;
+  pointer-events: none;
+  animation: waterDropFall 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bouquet-scatter-petal {
+  position: absolute;
+  font-size: 1.35rem;
+  pointer-events: none;
+  z-index: 9;
+  animation: scatterPetalFly 1s ease-out forwards;
+}
+
+.giant-bouquet-stage.is-rustling .giant-bouquet-svg {
+  animation: bouquetRustle 0.7s ease-in-out;
+}
+
+/* ==========================================================================
+   TUCKED-IN GREETING CARD INSIDE THE GIANT BOUQUET
+   ========================================================================== */
+.tucked-card-foreground-overlap,
+.tucked-card-foreground-overlap * {
+  pointer-events: none !important;
+}
+
+.tucked-bouquet-card-svg {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: tuckedCardIdle 3.2s ease-in-out infinite;
+  transition: filter 0.25s ease;
+}
+
+.tucked-bouquet-card-svg:hover,
+.tucked-bouquet-card-svg:focus-visible,
+.giant-bouquet-stage.callout-hovered .tucked-bouquet-card-svg {
+  animation: none;
+  transform: translate(4px, -16px) rotate(-4deg) scale(1.07);
+  filter: drop-shadow(0 10px 18px rgba(240, 67, 130, 0.38));
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+}
+
+.tucked-wax-seal {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heartBeat 1.8s infinite ease-in-out;
+}
+
+/* Pull-out trajectory from between the flowers */
+.giant-bouquet-stage.card-pulling-out .tucked-bouquet-card-svg {
+  animation: pullCardFromBouquet 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  pointer-events: none;
+}
+
+.giant-bouquet-stage.card-is-out .tucked-bouquet-card-svg,
+.giant-bouquet-stage.card-is-out .tucked-card-callout {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Reverse tuck-back-in trajectory into the flowers */
+.giant-bouquet-stage.card-tucking-in .tucked-bouquet-card-svg {
+  animation: tuckCardIntoBouquet 0.68s cubic-bezier(0.34, 1.45, 0.64, 1) forwards !important;
+}
+
+/* Floating Callout Pointer Badge Next to Tucked Card */
+.tucked-card-callout {
+  position: absolute;
+  top: 13%;
+  right: 0%;
+  z-index: 7;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #fffdf9, #ffe3ef);
+  color: var(--rose-600);
+  border: 2px solid #ff85b3;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 0.82rem;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(240, 67, 130, 0.25);
+  animation: calloutFloat 2.4s ease-in-out infinite;
+  transition: transform 0.25s ease, opacity 0.3s ease;
+}
+
+.tucked-card-callout::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 26px;
+  width: 12px;
+  height: 12px;
+  background: #ffe8f1;
+  border-right: 2px solid #ff85b3;
+  border-bottom: 2px solid #ff85b3;
+  transform: rotate(45deg);
+}
+
+.tucked-card-callout:hover {
+  transform: translateY(-3px) scale(1.05);
+  background: linear-gradient(135deg, #ff7aa8, #f04382);
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+/* ==========================================================================
+   3D BI-FOLD FLORIST GREETING CARD OVERLAY (PULLED FROM GIANT FLOWER)
+   ========================================================================== */
+.bouquet-card-backdrop {
+  z-index: 980;
+  padding: 20px;
+}
+
+.bifold-scene {
+  position: relative;
+  perspective: 1700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 760px;
+  min-height: 460px;
+  animation: bifoldArrive 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bifold-scene.is-leaving {
+  animation: bifoldDepart 0.42s ease-in forwards;
+}
+
+.bifold-petals-layer {
+  position: absolute;
+  inset: -40px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.bifold-book {
+  position: relative;
+  width: 372px;
+  height: 532px;
+  transform-style: preserve-3d;
+  transform: translateX(0);
+  transition: transform 0.95s cubic-bezier(0.25, 1, 0.35, 1);
+}
+
+/* Shift spine right by 50% when opened so 2-page spread stays centered! */
+.bifold-scene.is-open .bifold-book {
+  transform: translateX(50%);
+}
+
+/* Right / Base Inside Page */
+.bifold-page-right {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #fffefb 0%, #fff4f8 100%);
+  border-radius: 8px 22px 22px 8px;
+  border: 2.5px solid #ffb8d3;
+  box-shadow:
+    0 24px 55px rgba(140, 28, 76, 0.28),
+    inset 16px 0 24px -12px rgba(214, 47, 110, 0.16);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+
+.bifold-close-x {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--rose-200);
+  background: #ffffff;
+  color: var(--rose-600);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.bifold-close-x:hover {
+  background: var(--rose-500);
+  color: #ffffff;
+}
+
+.bcard-gold-frame {
+  flex: 1;
+  border: 1.8px dashed #f0b849;
+  border-radius: 14px;
+  padding: 16px 15px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  overflow-y: auto;
+}
+
+.bcard-top-tag {
+  display: inline-block;
+  align-self: flex-start;
+  background: #fff0f6;
+  color: var(--rose-600);
+  border: 1px solid #ffc2d9;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.bcard-heading {
+  font-family: var(--font-hand);
+  font-size: 1.78rem;
+  color: var(--rose-600);
+  margin: 8px 0 6px;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.55s ease 0.35s, transform 0.55s ease 0.35s;
+}
+
+.bcard-message-text {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.56;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease 0.52s, transform 0.6s ease 0.52s;
+}
+
+.bcard-sign-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 0;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.55s ease 0.68s, transform 0.55s ease 0.68s;
+}
+
+.bifold-scene.is-open .bcard-heading,
+.bifold-scene.is-open .bcard-message-text,
+.bifold-scene.is-open .bcard-sign-row {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bcard-kiss-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 28px;
+  max-width: 135px;
+}
+
+.kiss-stamp-item {
+  display: inline-block;
+  font-size: 1.2rem;
+  animation: stampThud 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bcard-sign-block {
+  text-align: right;
+  margin-left: auto;
+}
+
+.bcard-sign-lbl {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.bcard-sign-name {
+  font-family: var(--font-script);
+  font-size: 1.85rem;
+  color: var(--rose-600);
+  line-height: 1.1;
+}
+
+.bcard-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  padding-top: 6px;
+  border-top: 1px dashed #ffd6e6;
+}
+
+.btn-sm-love {
+  font-size: 0.76rem;
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+
+/* 3D Hinged Front Cover & Inside-Left Page */
+.bifold-cover {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1.05s cubic-bezier(0.28, 1.05, 0.38, 1);
+  z-index: 6;
+  cursor: pointer;
+}
+
+.bifold-scene.is-open .bifold-cover {
+  transform: rotateY(-164deg);
+}
+
+.cover-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cover-front {
+  background: linear-gradient(145deg, #fff9fb 0%, #ffe0ed 55%, #ffd1e4 100%);
+  border-radius: 10px 22px 22px 10px;
+  border: 2.5px solid #ff9ec4;
+  box-shadow: 0 22px 48px rgba(150, 30, 82, 0.26);
+}
+
+.cover-inside {
+  background: linear-gradient(180deg, #fffefb 0%, #fff2f7 100%);
+  border-radius: 22px 8px 8px 22px;
+  border: 2.5px solid #ffb8d3;
+  transform: rotateY(180deg);
+  box-shadow:
+    -14px 20px 44px rgba(140, 28, 76, 0.2),
+    inset -16px 0 24px -12px rgba(214, 47, 110, 0.15);
+}
+
+.cover-gold-border {
+  flex: 1;
+  border: 2px dashed #eab344;
+  border-radius: 14px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.52);
+}
+
+.cover-ribbon-bow {
+  font-size: 2.1rem;
+  margin-bottom: 4px;
+  animation: floatSlow 3s ease-in-out infinite;
+}
+
+.cover-mini-badge {
+  background: #ffffff;
+  color: var(--rose-600);
+  border: 1px solid #ffb8d3;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.cover-flower-emblem {
+  margin: 6px 0;
+  filter: drop-shadow(0 6px 12px rgba(240, 67, 130, 0.16));
+}
+
+.cover-script-title {
+  font-family: var(--font-script);
+  font-size: 2.35rem;
+  font-weight: 400;
+  color: var(--rose-600);
+  line-height: 1.15;
+  margin-top: 4px;
+}
+
+.cover-sub-txt {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-body);
+  margin: 6px 0 14px;
+}
+
+.cover-tap-pill {
+  background: linear-gradient(135deg, #ff7aa8, #f04382);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 7px 16px;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(240, 67, 130, 0.28);
+  animation: gentlePulse 1.6s infinite;
+}
+
+/* Inside-Left Decor */
+.inside-left-decor {
+  justify-content: space-around;
+}
+
+.pressed-rose-polaroid {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid #ffd6e6;
+  border-radius: 12px;
+  padding: 14px 20px 12px;
+  box-shadow: 0 8px 20px rgba(236, 72, 140, 0.12);
+  transform: rotate(-2deg);
+}
+
+.mini-washi {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+  width: 68px;
+  height: 16px;
+  background: rgba(255, 168, 205, 0.72);
+}
+
+.pressed-rose-art {
+  font-size: 2.3rem;
+  letter-spacing: 4px;
+}
+
+.pressed-caption {
+  display: block;
+  font-family: var(--font-hand);
+  font-size: 1.18rem;
+  color: var(--rose-600);
+  margin-top: 4px;
+}
+
+.bcard-left-quote {
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--rose-600);
+  background: #fff5f9;
+  border-left: 3px solid var(--rose-400);
+  padding: 10px 12px;
+  border-radius: 0 12px 12px 0;
+}
+
+.bcard-left-note {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-body);
+}
+
+.inside-sparkles {
+  font-size: 1.15rem;
+  letter-spacing: 4px;
 }
 
 /* Level 1: Cute Semi-Bud */
@@ -2186,12 +2671,152 @@ body::before {
   100% { opacity: 0; transform: translate(-50%, -140%) scale(1.35); }
 }
 
+@keyframes tuckedCardIdle {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(2px, -6px) rotate(-2deg); }
+}
+
+@keyframes calloutFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes bouquetRustle {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(2.6deg) scale(1.02); }
+  50% { transform: rotate(-2.4deg) scale(1.025); }
+  75% { transform: rotate(1.4deg) scale(1.01); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes pullCardFromBouquet {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(10px, -82px) rotate(-12deg) scale(1.18);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-38px, -125px) rotate(-15deg) scale(1.42);
+  }
+}
+
+@keyframes tuckCardIntoBouquet {
+  0% {
+    opacity: 0;
+    transform: translate(-28px, -115px) rotate(-15deg) scale(1.35);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(8px, -62px) rotate(-8deg) scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes bifoldArrive {
+  0% {
+    opacity: 0;
+    transform: translateY(52px) scale(0.74) rotateX(14deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+  }
+}
+
+@keyframes bifoldDepart {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(56px) scale(0.68);
+  }
+}
+
+@keyframes waterDropFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-25px) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(110px) scale(1.15);
+  }
+}
+
+@keyframes scatterPetalFly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.7) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 40px), var(--ty, -80px)) scale(1.25) rotate(var(--rot, 140deg));
+  }
+}
+
+@keyframes stampThud {
+  0% {
+    opacity: 0;
+    transform: scale(2.1) rotate(-18deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.9) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
 /* ==========================================================================
    RESPONSIVE DESIGN (MOBILE & TABLET)
    ========================================================================== */
 @media (max-width: 780px) {
   .nav-links {
     display: none;
+  }
+  .tucked-card-callout {
+    top: 8%;
+    right: 2%;
+    font-size: 0.75rem;
+    padding: 5px 11px;
+  }
+  /* Mobile Responsive Top-Fold 3D Bouquet Card */
+  .bifold-book {
+    width: min(335px, 90vw);
+    height: 430px;
+  }
+  .bifold-scene.is-open .bifold-book {
+    transform: translateX(0);
+  }
+  .bifold-cover {
+    transform-origin: top center;
+  }
+  .cover-inside {
+    transform: rotateX(180deg);
+    border-radius: 20px;
+  }
+  .bifold-scene.is-open .bifold-cover {
+    transform: rotateX(174deg);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.85s cubic-bezier(0.28, 1.05, 0.38, 1), opacity 0.35s ease 0.55s;
+  }
+  .bifold-page-right {
+    border-radius: 20px;
   }
   .hero-card {
     padding: 46px 18px 36px;

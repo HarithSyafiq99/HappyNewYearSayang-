@@ -6,7 +6,7 @@ Website ucapan **Selamat Tahun Baru** paling comel dengan tema **Pastel Coquette
 
 1. **🎀 Hero & Countdown Tahun Baru** — Kiraan detik menuju Tahun Baru berserta kelopak sakura terapung, jejak kursor hati (*heart trail*), dan pertunjukan bunga api berbentuk hati!
 2. **💌 Kad Ucapan Sampul 3D Interaktif** — Sampul surat merah jambu dengan meterai hati (*wax seal*) yang boleh dibuka untuk membaca kad ucapan cinta lengkap dengan butang **Hantar Pelukan & Love**.
-3. **💐 Bunga Besar Khas Untuk Sayang** — Jambangan bunga mawar & peony gergasi interaktif yang boleh **disiram kasih sayang sehingga mekar penuh (4 tahap)** bersama rama-rama, pertukaran tema warna bunga, dan bisikan manis apabila kelopak bunga disentuh.
+3. **💐 Bunga Besar Khas Untuk Sayang + Kad Ucapan Terselit 3D** — Jambangan bunga mawar & peony gergasi interaktif yang boleh **disiram kasih sayang sehingga mekar penuh (4 tahap)** bersama titisan air & rama-rama, serta **mempunyai kad ucapan kecil yang terselit di celah-celah kelopak bunga**! Apabila kad terselit itu ditekan, ia akan ditarik keluar dari bunga berserta taburan kelopak dan **membuka lipatan kad 3D dua muka** lengkap dengan fungsi `💋 Cop Love` dan `🌸 Selit Semula`.
 4. **🎮 12 Mini Game Unik & Memori Setiap Bulan (Januari – Disember)** — Setiap bulan mempunyai mini game comel tersendiri! Apabila menang, **Gambar Polaroid & Cerita Memori** bulan tersebut akan terbuka:
    - **Januari**: Tangkap Hati Cinta 💕
    - **Februari**: Padankan Kad Cinta 🃏

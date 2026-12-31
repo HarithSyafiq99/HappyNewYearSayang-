@@ -6,14 +6,17 @@
   const STORAGE_PROGRESS_KEY = "hny_sayang_unlocked_months_v1";
   const STORAGE_CUSTOM_KEY = "hny_sayang_custom_config_v1";
   const STORAGE_HUGS_KEY = "hny_sayang_hugs_count_v1";
+  const STORAGE_KISSES_KEY = "hny_sayang_bouquet_kisses_v1";
 
   // Merge user custom overrides (from localStorage) on top of LOVE_CONFIG
   const config = loadMergedConfig();
   let unlockedMonths = loadUnlockedSet();
   let hugCount = Number(localStorage.getItem(STORAGE_HUGS_KEY) || 0);
+  let kissStampCount = Number(localStorage.getItem(STORAGE_KISSES_KEY) || 0);
   let activeMonthId = null;
   let bloomLevel = 1;
   let whisperIdx = 0;
+  let closeBouquetCardFn = null;
 
   // --------------------------------------------------------------------------
   // 🎵 WEB AUDIO ROMANTIC MUSIC BOX & SOUND EFFECTS SYNTHESIZER
@@ -363,6 +366,25 @@
     document.getElementById("cardSignOff").textContent = gc.signOff;
     document.getElementById("cardSignature").textContent = `Sayangmu, ${config.senderName} ♥`;
     document.getElementById("hugCounterBadge").textContent = `${hugCount} 💕`;
+
+    // Tucked Bouquet 3D Greeting Card
+    const bc = config.bouquetTuckedCard || {};
+    document.getElementById("bCardCoverBadge").textContent = bc.coverBadge || "✨ Kad Rahsia Celah Bunga ✨";
+    document.getElementById("bCardCoverTitle").textContent = bc.coverTitle || `Untuk ${config.partnerName}`;
+    document.getElementById("bCardCoverSub").textContent =
+      bc.coverSub || "Terselit khas di dalam jambangan bunga besar ini 🌸";
+    document.getElementById("bCardLeftQuote").textContent =
+      bc.leftQuote || "“Sejambak bunga mekar untuk perempuan yang paling indah di dalam hati saya.”";
+    document.getElementById("bCardLeftNote").textContent =
+      bc.leftNote || "Setiap kelopak bunga ini mewakili rasa sayang dan doa saya untuk awak 🌷💕";
+    document.getElementById("bCardHeading").textContent =
+      bc.heading || `Happy New Year, ${config.partnerName}! 🌸`;
+    document.getElementById("bCardMessage").textContent =
+      bc.message ||
+      "Surprise Sayang! Saya selitkan kad kecil ini di celah bunga besar ini khas untuk beritahu betapa saya sayangkan awak sepenuh hati! 💖";
+    document.getElementById("bCardFooterSign").textContent = bc.footerSign || "Selamanya milikmu,";
+    document.getElementById("bCardSenderSign").textContent = `${config.senderName} ♥`;
+    document.getElementById("kissStampCount").textContent = String(kissStampCount);
   }
 
   function initGreetingCard() {
@@ -446,15 +468,224 @@
       }
     }
 
-    waterBtn.addEventListener("click", (e) => {
+    function triggerBouquetRustle() {
+      stage.classList.remove("is-rustling");
+      void stage.offsetWidth;
+      stage.classList.add("is-rustling");
+      setTimeout(() => stage.classList.remove("is-rustling"), 750);
+    }
+
+    function spawnWaterDroplets() {
+      const layer = document.getElementById("waterDropletsLayer");
+      if (!layer) return;
+      const drops = ["💧", "💖", "🌸", "💧", "✨", "🌷", "💧", "💕"];
+      drops.forEach((emo, i) => {
+        setTimeout(() => {
+          const span = document.createElement("span");
+          span.className = "water-drop-particle";
+          span.textContent = emo;
+          span.style.left = `${30 + Math.random() * 40}%`;
+          span.style.top = `${6 + Math.random() * 14}%`;
+          layer.appendChild(span);
+          setTimeout(() => span.remove(), 980);
+        }, i * 55);
+      });
+    }
+
+    function spawnBouquetPetalScatter(originXPercent = 64, originYPercent = 30) {
+      const layer = document.getElementById("waterDropletsLayer");
+      if (!layer) return;
+      const petals = ["🌸", "🌷", "💖", "✨", "🌸", "💕", "🌺", "✨", "🌸", "💗"];
+      petals.forEach((emo, i) => {
+        const span = document.createElement("span");
+        span.className = "bouquet-scatter-petal";
+        span.textContent = emo;
+        span.style.left = `${originXPercent}%`;
+        span.style.top = `${originYPercent}%`;
+        const angle = (i / petals.length) * Math.PI * 2;
+        const dist = 55 + Math.random() * 65;
+        span.style.setProperty("--tx", `${Math.round(Math.cos(angle) * dist)}px`);
+        span.style.setProperty("--ty", `${Math.round(Math.sin(angle) * dist - 25)}px`);
+        span.style.setProperty("--rot", `${Math.round(-180 + Math.random() * 360)}deg`);
+        layer.appendChild(span);
+        setTimeout(() => span.remove(), 1020);
+      });
+    }
+
+    waterBtn.addEventListener("click", () => {
       if (bloomLevel < 4) {
         bloomLevel++;
       }
       updateBloomUI();
+      triggerBouquetRustle();
+      spawnWaterDroplets();
       showWhisper(whisperIdx + 1);
       const rect = stage.getBoundingClientRect();
       Celebration.launchHeartBurst(rect.left + rect.width / 2, rect.top + rect.height * 0.36);
       LoveAudio.playChime();
+    });
+
+    // ------------------------------------------------------------------------
+    // 💌 TUCKED-IN BOUQUET GREETING CARD CHOREOGRAPHY (PULL OUT & 3D OPEN)
+    // ------------------------------------------------------------------------
+    const tuckedSvg = document.getElementById("tuckedBouquetCardSvg");
+    const calloutBtn = document.getElementById("tuckedCardCalloutBtn");
+    const openTuckedBtn = document.getElementById("openTuckedCardBtn");
+    const bModal = document.getElementById("bouquetCardModal");
+    const bScene = document.getElementById("bifoldScene");
+    const bCover = document.getElementById("bifoldCover");
+    const toggleFoldBtn = document.getElementById("toggleFoldCardBtn");
+    const tuckBackBtn = document.getElementById("tuckBackCardBtn");
+    const closeXBtn = document.getElementById("closeBouquetCardX");
+    const stampKissBtn = document.getElementById("stampKissBtn");
+    const kissStampsBox = document.getElementById("bCardKissStamps");
+
+    // Pre-populate existing kiss stamps (up to 6 visible stamps)
+    const stampIcons = ["💋", "💖", "🌸", "💕"];
+    for (let i = 0; i < Math.min(kissStampCount, 6); i++) {
+      const s = document.createElement("span");
+      s.className = "kiss-stamp-item";
+      s.textContent = stampIcons[i % stampIcons.length];
+      kissStampsBox.appendChild(s);
+    }
+
+    let isCardAnimating = false;
+    let autoUnfoldTimer = null;
+
+    function pullAndOpenBouquetCard() {
+      if (isCardAnimating || !bModal.classList.contains("hidden")) return;
+      isCardAnimating = true;
+
+      // Phase 1: Rustle bouquet + scatter petals + slide card UP & OUT from flowers
+      LoveAudio.playPop(640);
+      triggerBouquetRustle();
+      spawnBouquetPetalScatter(65, 30);
+      stage.classList.remove("card-tucking-in", "card-is-out");
+      stage.classList.add("card-pulling-out");
+
+      // Phase 2: Show 3D Folded Florist Card arriving center-screen
+      setTimeout(() => {
+        stage.classList.remove("card-pulling-out");
+        stage.classList.add("card-is-out");
+
+        bScene.classList.remove("is-leaving", "is-open");
+        bModal.classList.remove("hidden");
+        LoveAudio.playPop(740);
+
+        // Phase 3: Smoothly swing open the 3D Hinged Front Cover!
+        autoUnfoldTimer = setTimeout(() => {
+          bScene.classList.add("is-open");
+          LoveAudio.playChime();
+          const rect = bScene.getBoundingClientRect();
+          Celebration.launchHeartBurst(rect.left + rect.width / 2, rect.top + rect.height * 0.35);
+          isCardAnimating = false;
+        }, 560);
+      }, 520);
+    }
+
+    function foldAndTuckBackBouquetCard() {
+      if (bModal.classList.contains("hidden") || isCardAnimating) return;
+      isCardAnimating = true;
+      clearTimeout(autoUnfoldTimer);
+
+      const wasOpen = bScene.classList.contains("is-open");
+      // Step 1: Fold the 3D front cover closed first
+      bScene.classList.remove("is-open");
+      LoveAudio.playPop(520);
+
+      const foldDelay = wasOpen ? 520 : 80;
+      setTimeout(() => {
+        // Step 2: Shrink card back toward the giant bouquet
+        bScene.classList.add("is-leaving");
+
+        setTimeout(() => {
+          bModal.classList.add("hidden");
+          bScene.classList.remove("is-leaving");
+
+          // Step 3: Slide the tucked card back DOWN behind the overlapping flower & leaf!
+          stage.classList.remove("card-is-out");
+          stage.classList.add("card-tucking-in");
+          triggerBouquetRustle();
+          spawnBouquetPetalScatter(65, 30);
+          LoveAudio.playPop(600);
+
+          setTimeout(() => {
+            stage.classList.remove("card-tucking-in");
+            isCardAnimating = false;
+          }, 700);
+        }, 380);
+      }, foldDelay);
+    }
+
+    closeBouquetCardFn = foldAndTuckBackBouquetCard;
+
+    [tuckedSvg, calloutBtn, openTuckedBtn].forEach((trigger) => {
+      if (!trigger) return;
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        pullAndOpenBouquetCard();
+      });
+    });
+
+    if (tuckedSvg) {
+      tuckedSvg.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          pullAndOpenBouquetCard();
+        }
+      });
+    }
+
+    if (calloutBtn) {
+      calloutBtn.addEventListener("mouseenter", () => stage.classList.add("callout-hovered"));
+      calloutBtn.addEventListener("mouseleave", () => stage.classList.remove("callout-hovered"));
+    }
+
+    function toggleCardFoldState(e) {
+      if (e) e.stopPropagation();
+      clearTimeout(autoUnfoldTimer);
+      isCardAnimating = false;
+      const nowOpen = !bScene.classList.contains("is-open");
+      bScene.classList.toggle("is-open", nowOpen);
+      if (nowOpen) LoveAudio.playChime();
+      else LoveAudio.playPop(480);
+    }
+
+    bCover.addEventListener("click", toggleCardFoldState);
+    bCover.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleCardFoldState(e);
+      }
+    });
+    toggleFoldBtn.addEventListener("click", toggleCardFoldState);
+
+    tuckBackBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      foldAndTuckBackBouquetCard();
+    });
+    closeXBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      foldAndTuckBackBouquetCard();
+    });
+
+    stampKissBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      kissStampCount++;
+      localStorage.setItem(STORAGE_KISSES_KEY, String(kissStampCount));
+      document.getElementById("kissStampCount").textContent = String(kissStampCount);
+
+      if (kissStampsBox.children.length >= 8) {
+        kissStampsBox.removeChild(kissStampsBox.firstChild);
+      }
+      const stamp = document.createElement("span");
+      stamp.className = "kiss-stamp-item";
+      stamp.textContent = stampIcons[(kissStampCount - 1) % stampIcons.length];
+      kissStampsBox.appendChild(stamp);
+
+      Celebration.launchHeartBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
+      LoveAudio.playChime();
+      showToast(`Cop Love ke-${kissStampCount} dilekatkan pada kad bunga ${config.partnerName}! 💋💖`);
     });
 
     nextWhisperBtn.addEventListener("click", () => {
@@ -679,6 +910,7 @@
     const closeBtn = document.getElementById("closeCustomizerBtn");
     const partnerIn = document.getElementById("custPartnerName");
     const senderIn = document.getElementById("custSenderName");
+    const bouquetMsgIn = document.getElementById("custBouquetCardMsg");
     const monthSel = document.getElementById("custMonthSelect");
     const titleIn = document.getElementById("custMonthTitle");
     const quoteIn = document.getElementById("custMonthQuote");
@@ -704,6 +936,9 @@
     openBtn.addEventListener("click", () => {
       partnerIn.value = config.partnerName;
       senderIn.value = config.senderName;
+      if (bouquetMsgIn) {
+        bouquetMsgIn.value = (config.bouquetTuckedCard && config.bouquetTuckedCard.message) || "";
+      }
       populateMonthFields();
       modal.classList.remove("hidden");
     });
@@ -726,6 +961,11 @@
       config.partnerName = partnerIn.value.trim() || "Sayang";
       config.senderName = senderIn.value.trim() || "Harith";
       config.heroTitle = `Happy New Year, ${config.partnerName}!`;
+      if (!config.bouquetTuckedCard) config.bouquetTuckedCard = {};
+      if (bouquetMsgIn && bouquetMsgIn.value.trim()) {
+        config.bouquetTuckedCard.message = bouquetMsgIn.value.trim();
+      }
+      config.bouquetTuckedCard.heading = `Happy New Year, ${config.partnerName}! 🌸`;
 
       const m = config.months.find((x) => x.id === Number(monthSel.value));
       if (m) {
@@ -794,6 +1034,9 @@
       if (parsed.partnerName) base.partnerName = parsed.partnerName;
       if (parsed.senderName) base.senderName = parsed.senderName;
       if (parsed.heroTitle) base.heroTitle = parsed.heroTitle;
+      if (parsed.bouquetTuckedCard) {
+        base.bouquetTuckedCard = Object.assign({}, base.bouquetTuckedCard || {}, parsed.bouquetTuckedCard);
+      }
       if (Array.isArray(parsed.months)) {
         parsed.months.forEach((pm) => {
           const target = base.months.find((bm) => bm.id === pm.id);
@@ -931,6 +1174,7 @@
       bd.addEventListener("click", (e) => {
         if (e.target === bd) {
           if (bd.id === "gameModal") closeGameModal();
+          else if (bd.id === "bouquetCardModal" && closeBouquetCardFn) closeBouquetCardFn();
           else bd.classList.add("hidden");
         }
       });
@@ -940,6 +1184,7 @@
       if (e.key === "Escape") {
         closeGameModal();
         closeMemoryModal();
+        if (closeBouquetCardFn) closeBouquetCardFn();
         document.getElementById("finaleModal").classList.add("hidden");
         document.getElementById("customizerModal").classList.add("hidden");
       }
