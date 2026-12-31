@@ -51,7 +51,61 @@ window.LOVE_CONFIG = {
       memoryQuote: "“Awal tahun pun dah best sebab ada awak.”",
       memoryText:
         "Masuk je bulan Januari, dah banyak benda kita borak dan plan sama-sama. Masa ni rasa excited betul nak lalui satu tahun penuh dengan awak. Dari borak kosong sampai gelak pasal benda kecil pun dah buat saya happy.",
-      image: "assets/memories/01-januari.svg"
+      image: "assets/memories/01-jan/photo-01.jpg",
+      gallery: [
+              {
+                      "type": "image",
+                      "src": "assets/memories/01-jan/photo-01.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/01-jan/photo-02.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/01-jan/photo-03.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/01-jan/photo-04.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/01-jan/photo-05.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/01-jan/photo-06.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/01-jan/photo-07.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/01-jan/photo-08.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/01-jan/photo-09.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/01-jan/photo-10.jpg"
+              },
+              {
+                      "type": "video",
+                      "src": "assets/memories/01-jan/video-01.mp4"
+              },
+              {
+                      "type": "video",
+                      "src": "assets/memories/01-jan/video-02.mp4"
+              },
+              {
+                      "type": "video",
+                      "src": "assets/memories/01-jan/video-03.mp4"
+              }
+      ]
     },
     {
       id: 2,
@@ -68,7 +122,45 @@ window.LOVE_CONFIG = {
       memoryQuote: "“Tak kisah hari apa pun, asal dengan awak mesti best.”",
       memoryText:
         "Bulan Februari buat saya sedar betapa senangnya nak rasa happy — cukup dapat dengar suara awak, dengar awak cerita pasal hari awak, dan layan perangai comel awak hari-hari.",
-      image: "assets/memories/02-februari.svg"
+      image: "assets/memories/02-feb/photo-01.jpg",
+      gallery: [
+              {
+                      "type": "image",
+                      "src": "assets/memories/02-feb/photo-01.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/02-feb/photo-02.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/02-feb/photo-03.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/02-feb/photo-04.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/02-feb/photo-05.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/02-feb/photo-06.jpg"
+              },
+              {
+                      "type": "video",
+                      "src": "assets/memories/02-feb/video-01.mp4"
+              },
+              {
+                      "type": "video",
+                      "src": "assets/memories/02-feb/video-02.mp4"
+              },
+              {
+                      "type": "video",
+                      "src": "assets/memories/02-feb/video-03.mp4"
+              }
+      ]
     },
     {
       id: 3,
@@ -85,7 +177,33 @@ window.LOVE_CONFIG = {
       memoryQuote: "“Sibuk macam mana pun, awak tetap orang pertama saya cari.”",
       memoryText:
         "Walaupun bulan Mac agak busy dengan macam-macam hal, awak tetap jadi orang paling best untuk saya cerita semua benda. Dapat mesej daripada awak je dah cukup buat hilang penat.",
-      image: "assets/memories/03-mac.svg"
+      image: "assets/memories/03-mac/photo-01.jpg",
+      gallery: [
+              {
+                      "type": "image",
+                      "src": "assets/memories/03-mac/photo-01.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/03-mac/photo-02.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/03-mac/photo-03.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/03-mac/photo-04.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/03-mac/photo-05.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/03-mac/photo-06.jpg"
+              }
+      ]
     },
     {
       id: 4,
@@ -102,7 +220,89 @@ window.LOVE_CONFIG = {
       memoryQuote: "“Bila hari rasa penat, awak selalu buat semuanya jadi okay balik.”",
       memoryText:
         "Bulan April banyak betul moment comel kita. Bila ada hari yang penat atau serabut, cara awak bagi semangat tu memang buat saya lega sangat. Terima kasih tau awak sebab sentiasa ada.",
-      image: "assets/memories/04-april.svg"
+      image: "assets/memories/04-april/photo-01.jpg",
+      gallery: [
+              {
+                      "type": "image",
+                      "src": "assets/memories/04-april/photo-01.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/04-april/photo-02.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/04-april/photo-03.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/04-april/photo-04.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/04-april/photo-05.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/04-april/photo-06.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/04-april/photo-07.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/04-april/photo-08.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/04-april/photo-09.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/04-april/photo-10.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/04-april/photo-11.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/04-april/photo-12.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/04-april/photo-13.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/04-april/photo-14.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/04-april/photo-15.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/04-april/photo-16.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/04-april/photo-17.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/04-april/photo-18.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/04-april/photo-19.jpg"
+              },
+              {
+                      "type": "video",
+                      "src": "assets/memories/04-april/video-01.mp4"
+              }
+      ]
     },
     {
       id: 5,
@@ -119,7 +319,33 @@ window.LOVE_CONFIG = {
       memoryQuote: "“Paling suka tengok muka happy awak bila dapat makan sedap.”",
       memoryText:
         "Keluar makan sedap, ambil gambar comel-comel, lepas tu tengok gelagat awak — itu memang part bulan Mei yang paling saya rindu. Bila tengok awak happy dapat makanan favourite awak, saya pun auto happy sekali!",
-      image: "assets/memories/05-mei.svg"
+      image: "assets/memories/05-mei/photo-01.jpg",
+      gallery: [
+              {
+                      "type": "image",
+                      "src": "assets/memories/05-mei/photo-01.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/05-mei/photo-02.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/05-mei/photo-03.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/05-mei/photo-04.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/05-mei/photo-05.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/05-mei/photo-06.jpg"
+              }
+      ]
     },
     {
       id: 6,
@@ -136,7 +362,81 @@ window.LOVE_CONFIG = {
       memoryQuote: "“Sekejap je dah enam bulan bila hari-hari borak dengan awak.”",
       memoryText:
         "Pejam celik dah sampai pertengahan tahun. Masa ni kita dah makin faham perangai masing-masing. Cara awak merajuk kejap, cara awak gelak, semuanya comel dekat mata saya.",
-      image: "assets/memories/06-jun.svg"
+      image: "assets/memories/06-jun/photo-01.jpg",
+      gallery: [
+              {
+                      "type": "image",
+                      "src": "assets/memories/06-jun/photo-01.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/06-jun/photo-02.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/06-jun/photo-03.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/06-jun/photo-04.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/06-jun/photo-05.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/06-jun/photo-06.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/06-jun/photo-07.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/06-jun/photo-08.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/06-jun/photo-09.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/06-jun/photo-10.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/06-jun/photo-11.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/06-jun/photo-12.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/06-jun/photo-13.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/06-jun/photo-14.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/06-jun/photo-15.jpg"
+              },
+              {
+                      "type": "video",
+                      "src": "assets/memories/06-jun/video-01.mp4"
+              },
+              {
+                      "type": "video",
+                      "src": "assets/memories/06-jun/video-02.mp4"
+              },
+              {
+                      "type": "video",
+                      "src": "assets/memories/06-jun/video-03.mp4"
+              }
+      ]
     },
     {
       id: 7,
@@ -153,7 +453,53 @@ window.LOVE_CONFIG = {
       memoryQuote: "“Dengar lagu apa pun mesti tiba-tiba teringat dekat awak.”",
       memoryText:
         "Bulan Julai rasa ceria betul sebab banyak gelak dengan awak. Kadang-kadang tengah buat kerja atau dengar lagu random pun tiba-tiba boleh teringat muka comel awak.",
-      image: "assets/memories/07-julai.svg"
+      image: "assets/memories/07-julai/photo-01.jpg",
+      gallery: [
+              {
+                      "type": "image",
+                      "src": "assets/memories/07-julai/photo-01.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/07-julai/photo-02.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/07-julai/photo-03.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/07-julai/photo-04.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/07-julai/photo-05.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/07-julai/photo-06.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/07-julai/photo-07.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/07-julai/photo-08.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/07-julai/photo-09.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/07-julai/photo-10.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/07-julai/photo-11.jpg"
+              }
+      ]
     },
     {
       id: 8,
@@ -170,7 +516,29 @@ window.LOVE_CONFIG = {
       memoryQuote: "“Pergi mana-mana pun tak kisah, janji pergi dengan awak.”",
       memoryText:
         "Ambil angin malam, borak panjang pasal macam-macam benda masa bulan Ogos ni buat kita rasa makin rapat. Dengan awak, lepak biasa-biasa pun terus rasa best sangat.",
-      image: "assets/memories/08-ogos.svg"
+      image: "assets/memories/08-ogos/photo-01.jpg",
+      gallery: [
+              {
+                      "type": "image",
+                      "src": "assets/memories/08-ogos/photo-01.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/08-ogos/photo-02.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/08-ogos/photo-03.jpg"
+              },
+              {
+                      "type": "video",
+                      "src": "assets/memories/08-ogos/video-01.mp4"
+              },
+              {
+                      "type": "video",
+                      "src": "assets/memories/08-ogos/video-02.mp4"
+              }
+      ]
     },
     {
       id: 9,
@@ -223,7 +591,29 @@ window.LOVE_CONFIG = {
       memoryQuote: "“Terima kasih sebab tak pernah penat layan perangai saya.”",
       memoryText:
         "Bila dah dekat hujung tahun ni, rasa bersyukur sangat awak sentiasa ada dekat sisi saya. Terima kasih tau sebab selalu sabar, selalu faham saya, dan selalu buat saya rasa dihargai.",
-      image: "assets/memories/11-november.svg"
+      image: "assets/memories/11-november/photo-01.jpg",
+      gallery: [
+              {
+                      "type": "image",
+                      "src": "assets/memories/11-november/photo-01.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/11-november/photo-02.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/11-november/photo-03.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/11-november/photo-04.jpg"
+              },
+              {
+                      "type": "image",
+                      "src": "assets/memories/11-november/photo-05.jpg"
+              }
+      ]
     },
     {
       id: 12,

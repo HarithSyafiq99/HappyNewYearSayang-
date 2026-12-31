@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
 </head>
 <body>
   <!-- Ambient Floating Sakura Petals & Hearts Canvas -->
@@ -553,10 +553,15 @@
         <div class="polaroid-frame">
           <div class="washi-tape" aria-hidden="true"></div>
           <div class="polaroid-img-wrap">
-            <img id="memoryModalImg" src="" alt="Gambar Memori Bulanan" />
+            <img id="memoryModalImg" src="" alt="Gambar Memory Bulanan" />
+            <video id="memoryModalVideo" class="hidden" controls playsinline preload="metadata"></video>
+            <button type="button" id="galleryPrevBtn" class="gallery-nav-btn prev hidden" aria-label="Gambar Sebelum">&lsaquo;</button>
+            <button type="button" id="galleryNextBtn" class="gallery-nav-btn next hidden" aria-label="Gambar Seterus">&rsaquo;</button>
+            <span id="galleryCounterPill" class="gallery-counter-pill hidden">1 / 1</span>
           </div>
+          <div id="galleryThumbsStrip" class="gallery-thumbs-strip hidden" aria-label="Pilih gambar atau video"></div>
           <div class="polaroid-caption">
-            <span id="memoryModalDateLabel">Januari • Permulaan Indah</span>
+            <span id="memoryModalDateLabel">Januari • Awal Tahun Kita</span>
             <span class="polaroid-heart">♥</span>
           </div>
           <div class="polaroid-sticker-bl" aria-hidden="true">🌸</div>
@@ -687,8 +692,8 @@
   <div id="sweetToast" class="sweet-toast hidden" role="status" aria-live="polite"></div>
 
   <!-- Scripts -->
-  <script src="js/memories-data.js?v=5"></script>
-  <script src="js/games.js?v=5"></script>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/memories-data.js?v=6"></script>
+  <script src="js/games.js?v=6"></script>
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>

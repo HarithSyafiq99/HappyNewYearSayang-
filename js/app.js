@@ -14,6 +14,8 @@
   let hugCount = Number(localStorage.getItem(STORAGE_HUGS_KEY) || 0);
   let kissStampCount = Number(localStorage.getItem(STORAGE_KISSES_KEY) || 0);
   let activeMonthId = null;
+  let activeGalleryItems = [];
+  let activeGalleryIndex = 0;
   let bloomLevel = 1;
   let whisperIdx = 0;
   let closeBouquetCardFn = null;
@@ -667,8 +669,17 @@
       const card = document.createElement("article");
       card.className = `month-card ${isUnlocked ? "is-unlocked" : "is-locked"} ${hasPhoto ? "" : "is-text-only"}`;
 
+      const mediaCountBadge =
+        hasPhoto && isUnlocked && Array.isArray(m.gallery) && m.gallery.length > 1
+          ? `<span class="month-media-count">📸 ${m.gallery.filter((g) => g.type === "image").length}${
+              m.gallery.some((g) => g.type === "video")
+                ? ` • 🎬 ${m.gallery.filter((g) => g.type === "video").length}`
+                : ""
+            }</span>`
+          : "";
+
       const thumbContent = hasPhoto
-        ? `<img src="${escapeAttr(m.image)}" alt="Memory ${escapeAttr(m.month)}" loading="lazy" />`
+        ? `<img src="${escapeAttr(m.image)}" alt="Memory ${escapeAttr(m.month)}" loading="lazy" />${mediaCountBadge}`
         : `<div class="month-text-only-preview">
              <div class="text-only-icon">${m.icon} 💌</div>
              ${isUnlocked ? `<p class="text-only-quote">Tiada gambar sebab kita LDR huhu 🥺💕</p>` : ""}
@@ -800,6 +811,48 @@
     document.getElementById("gameModal").classList.add("hidden");
   }
 
+  // Render active slide inside Memory Modal Polaroid
+  function renderMemoryGallerySlide(index) {
+    const imgEl = document.getElementById("memoryModalImg");
+    const vidEl = document.getElementById("memoryModalVideo");
+    const prevBtn = document.getElementById("galleryPrevBtn");
+    const nextBtn = document.getElementById("galleryNextBtn");
+    const counterEl = document.getElementById("galleryCounterPill");
+    const stripEl = document.getElementById("galleryThumbsStrip");
+
+    if (!activeGalleryItems.length) return;
+    activeGalleryIndex = (index + activeGalleryItems.length) % activeGalleryItems.length;
+    const item = activeGalleryItems[activeGalleryIndex];
+
+    vidEl.pause();
+    if (item.type === "video") {
+      imgEl.classList.add("hidden");
+      vidEl.classList.remove("hidden");
+      vidEl.src = item.src;
+    } else {
+      vidEl.classList.add("hidden");
+      vidEl.removeAttribute("src");
+      imgEl.classList.remove("hidden");
+      imgEl.src = item.src;
+    }
+
+    const multi = activeGalleryItems.length > 1;
+    prevBtn.classList.toggle("hidden", !multi);
+    nextBtn.classList.toggle("hidden", !multi);
+    counterEl.classList.toggle("hidden", !multi);
+    stripEl.classList.toggle("hidden", !multi);
+
+    if (multi) {
+      counterEl.textContent = `${activeGalleryIndex + 1} / ${activeGalleryItems.length}`;
+      stripEl.querySelectorAll(".gallery-thumb-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === activeGalleryIndex);
+        if (idx === activeGalleryIndex) {
+          btn.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+        }
+      });
+    }
+  }
+
   // Open Polaroid Memory Reveal Modal
   function openMemoryModal(monthId, justUnlocked) {
     const m = config.months.find((item) => item.id === monthId);
@@ -812,17 +865,45 @@
     const modalGrid = document.querySelector("#memoryModal .memory-modal-grid");
     const banner = document.getElementById("memoryUnlockedBanner");
     const imgEl = document.getElementById("memoryModalImg");
+    const vidEl = document.getElementById("memoryModalVideo");
+    const stripEl = document.getElementById("galleryThumbsStrip");
+
+    vidEl.pause();
+    vidEl.removeAttribute("src");
+    stripEl.innerHTML = "";
 
     if (hasPhoto) {
       polaroidFrame.classList.remove("hidden");
       modalGrid.classList.remove("text-only-mode");
       modalCard.classList.remove("text-only-card");
-      imgEl.src = m.image;
       imgEl.alt = `Gambar Memory ${m.month}`;
+
+      activeGalleryItems =
+        Array.isArray(m.gallery) && m.gallery.length > 0
+          ? m.gallery
+          : [{ type: "image", src: m.image }];
+
+      if (activeGalleryItems.length > 1) {
+        activeGalleryItems.forEach((g, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `gallery-thumb-btn ${g.type === "video" ? "is-video" : ""}`;
+          btn.title = g.type === "video" ? `Video ${idx + 1}` : `Gambar ${idx + 1}`;
+          btn.innerHTML =
+            g.type === "video"
+              ? `🎬`
+              : `<img src="${escapeAttr(g.src)}" alt="Thumb ${idx + 1}" loading="lazy" />`;
+          btn.addEventListener("click", () => renderMemoryGallerySlide(idx));
+          stripEl.appendChild(btn);
+        });
+      }
+
+      renderMemoryGallerySlide(0);
       banner.textContent = justUnlocked
         ? `✨ Yay! Gambar & Memory Bulan ${m.month} Dah Buka! ✨`
         : `💖 Memory Bulan ${m.month} Kita 💖`;
     } else {
+      activeGalleryItems = [];
       polaroidFrame.classList.add("hidden");
       modalGrid.classList.add("text-only-mode");
       modalCard.classList.add("text-only-card");
@@ -852,6 +933,11 @@
   }
 
   function closeMemoryModal() {
+    const vidEl = document.getElementById("memoryModalVideo");
+    if (vidEl) {
+      vidEl.pause();
+      vidEl.removeAttribute("src");
+    }
     document.getElementById("memoryModal").classList.add("hidden");
   }
 
@@ -1022,8 +1108,8 @@
             target.memoryTitle = pm.memoryTitle || target.memoryTitle;
             target.memoryQuote = pm.memoryQuote || target.memoryQuote;
             target.memoryText = pm.memoryText || target.memoryText;
-            if (target.hasImage !== false) {
-              target.image = pm.image || target.image;
+            if (target.hasImage !== false && pm.image && !pm.image.endsWith(".svg")) {
+              target.image = pm.image;
             }
           }
         });
@@ -1115,6 +1201,14 @@
     document.getElementById("closeMemoryModalBtn").addEventListener("click", (e) => {
       e.stopPropagation();
       closeMemoryModal();
+    });
+    document.getElementById("galleryPrevBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      renderMemoryGallerySlide(activeGalleryIndex - 1);
+    });
+    document.getElementById("galleryNextBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      renderMemoryGallerySlide(activeGalleryIndex + 1);
     });
     const closeMemBottom = document.getElementById("closeMemoryBottomBtn");
     if (closeMemBottom) {
