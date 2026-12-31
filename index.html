@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year Sayangku 🌸💕 | Kenangan Cinta Kita</title>
+  <meta name="description" content="Website ucapan Selamat Tahun Baru paling comel khas buat Sayang — lengkap dengan kad ucapan cinta, bunga besar interaktif, mini game dan memori setiap bulan." />
+
+  <!-- Google Fonts: Romantic Script + Cute Rounded UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Ambient Floating Sakura Petals & Hearts Canvas -->
+  <canvas id="petalCanvas" aria-hidden="true"></canvas>
+  <!-- Celebration Fireworks & Confetti Canvas -->
+  <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+
+  <!-- Cute Floating Navigation Bar -->
+  <header class="top-nav-wrap">
+    <nav class="top-nav glass-pill" aria-label="Navigasi Utama">
+      <a href="#hero" class="brand-chip">
+        <span class="brand-icon">🌸</span>
+        <span class="brand-text">Sayangku <span class="heart-beat">♥</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#kad-ucapan">💌 Kad Ucapan</a>
+        <a href="#bunga-besar">💐 Bunga Besar</a>
+        <a href="#memori-bulanan">🗓️ 12 Bulan</a>
+      </div>
+      <div class="nav-actions">
+        <button id="musicToggleBtn" class="icon-pill-btn" type="button" title="Muzik Kotak Cinta">
+          <span id="musicIcon">🎵</span>
+          <span class="btn-label-sm" id="musicLabel">Muzik</span>
+        </button>
+        <button id="openCustomizerBtn" class="icon-pill-btn subtle" type="button" title="Tukar Gambar, Nama & Memori">
+          <span>✏️</span>
+          <span class="btn-label-sm">Edit</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================================================================== -->
+    <!-- 1. HERO SECTION: HAPPY NEW YEAR SAYANG                             -->
+    <!-- ================================================================== -->
+    <section id="hero" class="hero-section container">
+      <div class="hero-card lace-card">
+        <!-- Coquette Top Ribbon Bow SVG -->
+        <div class="coquette-bow-top" aria-hidden="true">
+          <svg viewBox="0 0 160 70" width="125" height="55">
+            <path d="M80 34 C46 4 14 22 32 42 C18 54 48 66 80 38 Z" fill="#ff6b9d" />
+            <path d="M80 34 C114 4 146 22 128 42 C142 54 112 66 80 38 Z" fill="#ff6b9d" />
+            <path d="M75 38 L52 66 M85 38 L108 66" stroke="#ff538d" stroke-width="8" stroke-linecap="round" />
+            <circle cx="80" cy="35" r="10" fill="#ffd166" stroke="#fff" stroke-width="2.5" />
+          </svg>
+        </div>
+
+        <span class="sweet-badge" id="heroBadge">✨ Khas Untuk Perempuan Paling Istimewa ✨</span>
+
+        <h1 class="hero-title" id="heroTitle">Happy New Year, Sayangku!</h1>
+
+        <p class="hero-subtitle" id="heroSubtitle">
+          Terima kasih kerana mewarnai setiap hari dan setiap bulan dengan senyuman paling manis, kasih sayang yang tulus, dan cinta yang tak pernah pudar.
+        </p>
+
+        <!-- Countdown / Celebration Box -->
+        <div class="countdown-wrapper">
+          <div class="countdown-label" id="countdownHeading">⏳ Detik Menuju Tahun Baru <span id="targetYearText">2027</span> Bersama Sayang</div>
+          <div class="countdown-grid" id="countdownGrid">
+            <div class="time-box">
+              <span class="time-num" id="cdDays">00</span>
+              <span class="time-unit">Hari</span>
+            </div>
+            <div class="time-sep">:</div>
+            <div class="time-box">
+              <span class="time-num" id="cdHours">00</span>
+              <span class="time-unit">Jam</span>
+            </div>
+            <div class="time-sep">:</div>
+            <div class="time-box">
+              <span class="time-num" id="cdMinutes">00</span>
+              <span class="time-unit">Minit</span>
+            </div>
+            <div class="time-sep">:</div>
+            <div class="time-box">
+              <span class="time-num" id="cdSeconds">00</span>
+              <span class="time-unit">Saat</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero CTA Buttons -->
+        <div class="hero-cta-group">
+          <a href="#kad-ucapan" class="btn-primary-love">
+            <span>💌 Buka Kad Ucapan Cinta</span>
+          </a>
+          <a href="#bunga-besar" class="btn-secondary-love">
+            <span>💐 Ambil Bunga Besar</span>
+          </a>
+          <button id="celebrateNowBtn" type="button" class="btn-sparkle-love">
+            <span>🎆 Bunga Api Cinta!</span>
+          </button>
+        </div>
+
+        <!-- Cute Floating Corner Flowers -->
+        <div class="corner-deco top-left" aria-hidden="true">🌸</div>
+        <div class="corner-deco top-right" aria-hidden="true">🌷</div>
+        <div class="corner-deco bottom-left" aria-hidden="true">🎀</div>
+        <div class="corner-deco bottom-right" aria-hidden="true">💖</div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 2. KAD UCAPAN INTERAKTIF (3D ENVELOPE & LOVE LETTER)               -->
+    <!-- ================================================================== -->
+    <section id="kad-ucapan" class="section-block container">
+      <div class="section-header">
+        <span class="section-pill">💌 Surat Cinta Tahun Baru</span>
+        <h2 class="section-title">Kad Ucapan Khas Buat <span class="partner-name-slot">Sayang</span></h2>
+        <p class="section-desc">Tekan meterai hati pada sampul surat merah jambu ini untuk membaca isi hati saya buat awak 🌸</p>
+      </div>
+
+      <div class="greeting-stage">
+        <!-- Interactive Envelope Container -->
+        <div id="envelopeWrapper" class="envelope-wrapper" role="button" tabindex="0" aria-expanded="false" aria-label="Buka sampul kad ucapan">
+          <div class="envelope-back"></div>
+
+          <!-- Sliding Letter Peek -->
+          <div class="envelope-letter-preview">
+            <div class="preview-lace"></div>
+            <p class="preview-script">Selamat Tahun Baru, Sayangku...</p>
+            <span class="preview-hint">✨ Tekan untuk buka penuh ✨</span>
+          </div>
+
+          <!-- Front Pocket & Animated Top Flap -->
+          <div class="envelope-pocket"></div>
+          <div class="envelope-flap"></div>
+
+          <!-- Pulsing Heart Wax Seal -->
+          <div class="wax-seal" id="waxSealBtn">
+            <span class="wax-heart">♥</span>
+          </div>
+
+          <div class="envelope-tag" id="envelopeTagText">Untuk Cinta Hatiku 💌</div>
+        </div>
+
+        <!-- Full Expanded Lace Greeting Card (Revealed on Open) -->
+        <article id="fullGreetingCard" class="full-greeting-card hidden" aria-live="polite">
+          <div class="card-ribbon-header">
+            <span class="pressed-flower">🌸</span>
+            <span class="card-year-chip">Happy New Year <span class="target-year-slot">2027</span></span>
+            <span class="pressed-flower">🌷</span>
+          </div>
+
+          <h3 class="card-salutation" id="cardSalutation">Buat Sayangku Yang Paling Comel & Manis,</h3>
+
+          <div class="card-body-text" id="cardParagraphs">
+            <!-- Populated dynamically from LOVE_CONFIG -->
+          </div>
+
+          <div class="card-wishes-box">
+            <div class="wishes-box-title">✨ Doa & Harapan Kita Tahun Ini ✨</div>
+            <div class="wishes-pills-grid" id="cardWishesPills">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="card-footer-sign">
+            <p class="sign-off" id="cardSignOff">Dengan sepenuh cinta & kasih sayang,</p>
+            <p class="signature-script" id="cardSignature">Sayangmu ♥</p>
+          </div>
+
+          <div class="card-interactive-actions">
+            <button id="sendHugBtn" type="button" class="btn-primary-love">
+              <span>🤗 Hantar Pelukan & Love</span>
+              <span class="hug-counter-badge" id="hugCounterBadge">0 💕</span>
+            </button>
+            <button id="closeCardBtn" type="button" class="btn-secondary-love">
+              <span>💌 Simpan Semula Dalam Sampul</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 3. BUNGA BESAR INTERAKTIF (GIANT BLOOMING BOUQUET FOR SAYANG)      -->
+    <!-- ================================================================== -->
+    <section id="bunga-besar" class="section-block container">
+      <div class="section-header">
+        <span class="section-pill">💐 Hadiah Bunga Paling Istimewa</span>
+        <h2 class="section-title">Bunga Besar Khas Untuk <span class="partner-name-slot">Sayang</span> 🌸</h2>
+        <p class="section-desc">
+          Siramkan kasih sayang untuk mekarkan bunga gergasi ini dan sentuh kelopak bunganya untuk membaca bisikan manis!
+        </p>
+      </div>
+
+      <div class="giant-flower-showcase lace-card">
+        <!-- Floating Sweet Whisper Speech Bubble -->
+        <div class="flower-whisper-bubble" id="flowerWhisperBubble">
+          <span class="whisper-sparkle">✨</span>
+          <p id="flowerWhisperText">Sentuh bunga besar ini atau tekan "Siram Kasih Sayang" untuk mekarkannya! 🌸💕</p>
+        </div>
+
+        <!-- Giant Interactive SVG Flower Bouquet -->
+        <div class="giant-bouquet-stage" id="giantBouquetStage" data-bloom-level="1" data-palette="rose">
+          <!-- Animated Butterflies (appear when fully bloomed!) -->
+          <div class="butterfly b-left" aria-hidden="true">🦋</div>
+          <div class="butterfly b-right" aria-hidden="true">🦋</div>
+
+          <svg id="giantBouquetSvg" class="giant-bouquet-svg" viewBox="0 0 560 600" role="img" aria-label="Jambangan Bunga Besar Romantik Untuk Sayang">
+            <defs>
+              <radialGradient id="bouquetAura" cx="50%" cy="42%" r="48%">
+                <stop offset="0%" stop-color="#ffd1e6" stop-opacity="0.9" />
+                <stop offset="65%" stop-color="#ffeef6" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="wrapOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffe0ec" />
+                <stop offset="100%" stop-color="#ffb8d2" />
+              </linearGradient>
+              <linearGradient id="wrapInner" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fffbfd" />
+                <stop offset="100%" stop-color="#ffe6f0" />
+              </linearGradient>
+              <radialGradient id="petalGradMain" cx="50%" cy="30%" r="70%">
+                <stop offset="0%" class="p-stop-light" stop-color="#ffc2d9" />
+                <stop offset="55%" class="p-stop-mid" stop-color="#ff6b9d" />
+                <stop offset="100%" class="p-stop-deep" stop-color="#e03e7a" />
+              </radialGradient>
+              <radialGradient id="petalGradSoft" cx="50%" cy="25%" r="75%">
+                <stop offset="0%" stop-color="#fff0f6" />
+                <stop offset="65%" class="p-stop-soft" stop-color="#ff99c2" />
+                <stop offset="100%" class="p-stop-mid" stop-color="#ff5c93" />
+              </radialGradient>
+              <radialGradient id="goldCenter" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff6cc" />
+                <stop offset="60%" stop-color="#ffd166" />
+                <stop offset="100%" stop-color="#f4a261" />
+              </radialGradient>
+              <filter id="petalGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#ec387b" flood-opacity="0.22" />
+              </filter>
+            </defs>
+
+            <!-- Soft Magical Aura Behind Bouquet -->
+            <circle cx="280" cy="245" r="235" fill="url(#bouquetAura)" class="aura-circle" />
+
+            <!-- Korean Coquette Wrapping Paper Back Layer -->
+            <g class="bouquet-wrap-back" filter="url(#petalGlow)">
+              <path d="M100 220 L185 95 L280 140 L375 95 L460 220 L345 485 L215 485 Z" fill="url(#wrapOuter)" stroke="#fff" stroke-width="3" stroke-linejoin="round" />
+              <path d="M132 210 L210 120 L280 155 L350 120 L428 210 L330 465 L230 465 Z" fill="url(#wrapInner)" />
+            </g>
+
+            <!-- Lush Eucalyptus & Foliage Leaves -->
+            <g class="bouquet-foliage">
+              <path d="M210 270 C145 220 120 155 148 125 C178 145 205 205 225 255 Z" fill="#84c38e" />
+              <path d="M350 270 C415 220 440 155 412 125 C382 145 355 205 335 255 Z" fill="#84c38e" />
+              <path d="M235 190 C195 125 195 72 225 55 C252 82 258 135 252 185 Z" fill="#95d5a0" />
+              <path d="M325 190 C365 125 365 72 335 55 C308 82 302 135 308 185 Z" fill="#95d5a0" />
+              <path d="M175 285 C115 265 92 220 112 195 C142 205 170 242 192 275 Z" fill="#74b480" />
+              <path d="M385 285 C445 265 468 220 448 195 C418 205 390 242 368 275 Z" fill="#74b480" />
+            </g>
+
+            <!-- Baby's Breath (Gypsophila) Clusters -->
+            <g class="babys-breath" fill="#ffffff" stroke="#ffd6e7" stroke-width="1.5">
+              <circle cx="152" cy="172" r="8" /><circle cx="170" cy="156" r="7" /><circle cx="138" cy="192" r="6.5" />
+              <circle cx="408" cy="172" r="8" /><circle cx="390" cy="156" r="7" /><circle cx="422" cy="192" r="6.5" />
+              <circle cx="206" cy="96" r="7.5" /><circle cx="225" cy="82" r="6.5" /><circle cx="354" cy="96" r="7.5" /><circle cx="335" cy="82" r="6.5" />
+              <circle cx="158" cy="268" r="7.5" /><circle cx="402" cy="268" r="7.5" />
+            </g>
+
+            <!-- Companion Flower 1: Left Pastel Peony (Interactive) -->
+            <g class="companion-flower clickable-bloom" data-whisper-idx="1" transform="translate(172, 232)">
+              <circle cx="0" cy="-22" r="24" fill="url(#petalGradSoft)" />
+              <circle cx="22" cy="-7" r="24" fill="url(#petalGradSoft)" />
+              <circle cx="14" cy="19" r="24" fill="url(#petalGradSoft)" />
+              <circle cx="-14" cy="19" r="24" fill="url(#petalGradSoft)" />
+              <circle cx="-22" cy="-7" r="24" fill="url(#petalGradSoft)" />
+              <circle cx="0" cy="0" r="20" fill="url(#petalGradMain)" />
+              <circle cx="0" cy="0" r="9" fill="url(#goldCenter)" />
+            </g>
+
+            <!-- Companion Flower 2: Right Pastel Peony (Interactive) -->
+            <g class="companion-flower clickable-bloom" data-whisper-idx="2" transform="translate(388, 232)">
+              <circle cx="0" cy="-22" r="24" fill="url(#petalGradSoft)" />
+              <circle cx="22" cy="-7" r="24" fill="url(#petalGradSoft)" />
+              <circle cx="14" cy="19" r="24" fill="url(#petalGradSoft)" />
+              <circle cx="-14" cy="19" r="24" fill="url(#petalGradSoft)" />
+              <circle cx="-22" cy="-7" r="24" fill="url(#petalGradSoft)" />
+              <circle cx="0" cy="0" r="20" fill="url(#petalGradMain)" />
+              <circle cx="0" cy="0" r="9" fill="url(#goldCenter)" />
+            </g>
+
+            <!-- Companion Flower 3: Top-Left Sweet Tulip -->
+            <g class="companion-flower clickable-bloom" data-whisper-idx="3" transform="translate(208, 138) rotate(-16)">
+              <path d="M-26 10 C-28 -25 -10 -36 0 -16 C10 -36 28 -25 26 10 C16 28 -16 28 -26 10 Z" fill="url(#petalGradMain)" />
+              <path d="M-14 8 C-8 -24 8 -24 14 8 Z" fill="url(#petalGradSoft)" />
+            </g>
+
+            <!-- Companion Flower 4: Top-Right Sweet Tulip -->
+            <g class="companion-flower clickable-bloom" data-whisper-idx="4" transform="translate(352, 138) rotate(16)">
+              <path d="M-26 10 C-28 -25 -10 -36 0 -16 C10 -36 28 -25 26 10 C16 28 -16 28 -26 10 Z" fill="url(#petalGradMain)" />
+              <path d="M-14 8 C-8 -24 8 -24 14 8 Z" fill="url(#petalGradSoft)" />
+            </g>
+
+            <!-- ========================================================== -->
+            <!-- THE GIANT CENTER BLOOMING ROYAL ROSE / PEONY               -->
+            <!-- Scales & unfurls outer/mid/inner petals based on bloom lvl -->
+            <!-- ========================================================== -->
+            <g id="giantCenterFlower" class="giant-center-flower clickable-bloom" data-whisper-idx="0" transform="translate(280, 205)" filter="url(#petalGlow)">
+              <!-- Outer Giant Petals Ring (8 lush heart-shaped petals) -->
+              <g class="petal-ring outer-ring">
+                <path d="M0,0 C-45,-65 -35,-125 0,-112 C35,-125 45,-65 0,0 Z" fill="url(#petalGradSoft)" transform="rotate(0)" />
+                <path d="M0,0 C-45,-65 -35,-125 0,-112 C35,-125 45,-65 0,0 Z" fill="url(#petalGradSoft)" transform="rotate(45)" />
+                <path d="M0,0 C-45,-65 -35,-125 0,-112 C35,-125 45,-65 0,0 Z" fill="url(#petalGradSoft)" transform="rotate(90)" />
+                <path d="M0,0 C-45,-65 -35,-125 0,-112 C35,-125 45,-65 0,0 Z" fill="url(#petalGradSoft)" transform="rotate(135)" />
+                <path d="M0,0 C-45,-65 -35,-125 0,-112 C35,-125 45,-65 0,0 Z" fill="url(#petalGradSoft)" transform="rotate(180)" />
+                <path d="M0,0 C-45,-65 -35,-125 0,-112 C35,-125 45,-65 0,0 Z" fill="url(#petalGradSoft)" transform="rotate(225)" />
+                <path d="M0,0 C-45,-65 -35,-125 0,-112 C35,-125 45,-65 0,0 Z" fill="url(#petalGradSoft)" transform="rotate(270)" />
+                <path d="M0,0 C-45,-65 -35,-125 0,-112 C35,-125 45,-65 0,0 Z" fill="url(#petalGradSoft)" transform="rotate(315)" />
+              </g>
+
+              <!-- Middle Lush Petals Ring -->
+              <g class="petal-ring mid-ring">
+                <path d="M0,0 C-36,-50 -28,-94 0,-84 C28,-94 36,-50 0,0 Z" fill="url(#petalGradMain)" transform="rotate(22.5)" />
+                <path d="M0,0 C-36,-50 -28,-94 0,-84 C28,-94 36,-50 0,0 Z" fill="url(#petalGradMain)" transform="rotate(67.5)" />
+                <path d="M0,0 C-36,-50 -28,-94 0,-84 C28,-94 36,-50 0,0 Z" fill="url(#petalGradMain)" transform="rotate(112.5)" />
+                <path d="M0,0 C-36,-50 -28,-94 0,-84 C28,-94 36,-50 0,0 Z" fill="url(#petalGradMain)" transform="rotate(157.5)" />
+                <path d="M0,0 C-36,-50 -28,-94 0,-84 C28,-94 36,-50 0,0 Z" fill="url(#petalGradMain)" transform="rotate(202.5)" />
+                <path d="M0,0 C-36,-50 -28,-94 0,-84 C28,-94 36,-50 0,0 Z" fill="url(#petalGradMain)" transform="rotate(247.5)" />
+                <path d="M0,0 C-36,-50 -28,-94 0,-84 C28,-94 36,-50 0,0 Z" fill="url(#petalGradMain)" transform="rotate(292.5)" />
+                <path d="M0,0 C-36,-50 -28,-94 0,-84 C28,-94 36,-50 0,0 Z" fill="url(#petalGradMain)" transform="rotate(337.5)" />
+              </g>
+
+              <!-- Inner Velvety Rose Swirl Ring -->
+              <g class="petal-ring inner-ring">
+                <path d="M0,0 C-26,-35 -22,-62 0,-55 C22,-62 26,-35 0,0 Z" fill="url(#petalGradSoft)" transform="rotate(0)" />
+                <path d="M0,0 C-26,-35 -22,-62 0,-55 C22,-62 26,-35 0,0 Z" fill="url(#petalGradSoft)" transform="rotate(60)" />
+                <path d="M0,0 C-26,-35 -22,-62 0,-55 C22,-62 26,-35 0,0 Z" fill="url(#petalGradSoft)" transform="rotate(120)" />
+                <path d="M0,0 C-26,-35 -22,-62 0,-55 C22,-62 26,-35 0,0 Z" fill="url(#petalGradSoft)" transform="rotate(180)" />
+                <path d="M0,0 C-26,-35 -22,-62 0,-55 C22,-62 26,-35 0,0 Z" fill="url(#petalGradSoft)" transform="rotate(240)" />
+                <path d="M0,0 C-26,-35 -22,-62 0,-55 C22,-62 26,-35 0,0 Z" fill="url(#petalGradSoft)" transform="rotate(300)" />
+              </g>
+
+              <!-- Glowing Golden Heart Center -->
+              <circle cx="0" cy="0" r="24" fill="url(#goldCenter)" stroke="#fff" stroke-width="2" />
+              <path d="M0 11 C-11 2 -15 -6 -9 -11 C-4 -14 0 -10 0 -7 C0 -10 4 -14 9 -11 C15 -6 11 2 0 11 Z" fill="#ff3b7f" />
+            </g>
+
+            <!-- Front Bouquet Wrapping Paper Cone & Lace Edge -->
+            <g class="bouquet-wrap-front" filter="url(#petalGlow)">
+              <path d="M145 288 Q212 332 280 315 Q348 332 415 288 L338 518 Q280 538 222 518 Z" fill="url(#wrapOuter)" stroke="#ffffff" stroke-width="3" />
+              <path d="M168 302 Q225 340 280 326 Q335 340 392 302 L322 505 Q280 520 238 505 Z" fill="#fff5f9" opacity="0.78" />
+
+              <!-- Cute Gift Tag Hanging on Bouquet -->
+              <g transform="translate(335, 422) rotate(12)" class="clickable-bloom" data-whisper-idx="5">
+                <rect x="-46" y="-22" width="92" height="44" rx="10" fill="#ffffff" stroke="#ff7aa8" stroke-width="2" />
+                <text x="0" y="-2" text-anchor="middle" font-family="'Quicksand', sans-serif" font-size="11" font-weight="700" fill="#e63e7b">Untuk Sayang</text>
+                <text x="0" y="13" text-anchor="middle" font-family="'Quicksand', sans-serif" font-size="10" font-weight="600" fill="#9c5c78">I Love You ♥</text>
+              </g>
+
+              <!-- Giant Satin Coquette Ribbon Bow -->
+              <g transform="translate(280, 398)">
+                <path d="M-8 10 L-42 115 L-18 104 L-4 122 L10 25" fill="#ff4785" />
+                <path d="M8 10 L42 115 L18 104 L4 122 L-10 25" fill="#ff4785" />
+                <path d="M0 0 C-55 -42 -96 -6 -66 26 C-85 48 -42 66 0 14 Z" fill="#ff5c93" stroke="#fff0f5" stroke-width="2" />
+                <path d="M0 0 C55 -42 96 -6 66 26 C85 48 42 66 0 14 Z" fill="#ff5c93" stroke="#fff0f5" stroke-width="2" />
+                <rect x="-15" y="-12" width="30" height="28" rx="12" fill="#ff3b78" stroke="#ffffff" stroke-width="2" />
+                <path d="M0 8 C-7 2 -9 -3 -5 -6 C-2 -8 0 -5 0 -3 C0 -5 2 -8 5 -6 C9 -3 7 2 0 8 Z" fill="#ffd166" />
+              </g>
+            </g>
+
+            <!-- Golden Sparkles Layer (Brightens as Bloom Level Increases) -->
+            <g class="bouquet-sparkles" fill="#ffd166">
+              <path d="M120,120 L124,132 L136,136 L124,140 L120,152 L116,140 L104,136 L116,132 Z" />
+              <path d="M442,118 L446,130 L458,134 L446,138 L442,150 L438,138 L426,134 L438,130 Z" />
+              <path d="M280,38 L284,50 L296,54 L284,58 L280,70 L276,58 L264,54 L276,50 Z" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Giant Flower Bloom Meter & Interactive Controls -->
+        <div class="bouquet-controls">
+          <div class="bloom-status-bar">
+            <span class="bloom-stage-text" id="bloomStageLabel">🌱 Tahap Mekar: Kudup Manis (1/4)</span>
+            <div class="bloom-dots" id="bloomDots">
+              <span class="b-dot active">🌸</span>
+              <span class="b-dot">🌸</span>
+              <span class="b-dot">🌸</span>
+              <span class="b-dot">🌸</span>
+            </div>
+          </div>
+
+          <div class="bouquet-btn-row">
+            <button id="waterFlowerBtn" type="button" class="btn-primary-love pulse-gentle">
+              <span>💧 Siram Kasih Sayang (Mekarkan!)</span>
+            </button>
+            <button id="nextWhisperBtn" type="button" class="btn-secondary-love">
+              <span>💬 Bisikan Cinta Seterusnya</span>
+            </button>
+          </div>
+
+          <!-- Flower Color Theme Switcher -->
+          <div class="palette-picker" aria-label="Pilih warna bunga besar">
+            <span class="palette-label">Warna Bunga Sayang:</span>
+            <button type="button" class="palette-chip active" data-palette="rose">🌸 Ros Merah Jambu</button>
+            <button type="button" class="palette-chip" data-palette="strawberry">🍓 Peony Strawberi</button>
+            <button type="button" class="palette-chip" data-palette="lavender">💜 Lavender Manis</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 4. MEMORI & MINI GAME 12 BULAN (JANUARI - DISEMBER)                -->
+    <!-- ================================================================== -->
+    <section id="memori-bulanan" class="section-block container">
+      <div class="section-header">
+        <span class="section-pill">🗓️ Mini Game & Album Kenangan</span>
+        <h2 class="section-title">Memori Cinta 12 Bulan Kita 💕</h2>
+        <p class="section-desc">
+          Setiap bulan ada satu <strong>Mini Game Comel</strong>! Menangi mini game setiap bulan untuk membuka gambar & memori istimewa bulan tersebut 🌸✨
+        </p>
+      </div>
+
+      <!-- Progress Tracker Bar -->
+      <div class="memory-progress-card glass-pill-card">
+        <div class="progress-info-row">
+          <div class="progress-title-group">
+            <span class="progress-icon">💖</span>
+            <div>
+              <h3 class="progress-heading">Album Memori Terbuka: <span id="unlockedCountText">0 / 12</span> Bulan</h3>
+              <p class="progress-sub" id="progressEncouragement">Main mini game pada mana-mana bulan di bawah untuk membuka kenangan kita!</p>
+            </div>
+          </div>
+          <div class="progress-actions">
+            <button id="grandFinaleBtn" type="button" class="btn-sparkle-love hidden">
+              <span>👑 Buka Kejutan 12/12!</span>
+            </button>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="memoryProgressFill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 12 Monthly Cards Grid -->
+      <div id="monthsGrid" class="months-grid">
+        <!-- Rendered dynamically from LOVE_CONFIG.months -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Cute Romantic Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-flowers">🌸 🌷 💖 🌷 🌸</div>
+      <p class="footer-wish">
+        Selamat Tahun Baru <span class="target-year-slot">2027</span>, <span class="partner-name-slot">Sayang</span>! Semoga cinta kita terus mekar selamanya.
+      </p>
+      <p class="footer-credit">Dibuat khas dengan sepenuh hati & cinta oleh <span id="footerSenderName">Harith</span> ♥</p>
+    </div>
+  </footer>
+
+  <!-- ==================================================================== -->
+  <!-- MODAL 1: MINI GAME SETIAP BULAN                                      -->
+  <!-- ==================================================================== -->
+  <div id="gameModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gameModalTitle">
+    <div class="modal-card game-modal-card lace-card">
+      <button type="button" class="modal-close-btn" id="closeGameModalBtn" aria-label="Tutup">&times;</button>
+
+      <div class="game-modal-header">
+        <span class="modal-month-pill" id="gameModalMonthPill">🌸 Januari</span>
+        <h3 class="game-modal-title" id="gameModalTitle">Tangkap Hati Cinta 💕</h3>
+        <p class="game-modal-desc" id="gameModalInstruction">Gerakkan bakul bunga untuk tangkap 8 hati cinta!</p>
+      </div>
+
+      <!-- Status / Score Pill inside Game -->
+      <div class="game-hud">
+        <span id="gameProgressBadge" class="game-progress-badge">🎯 Sasaran: 0 / 8</span>
+        <button type="button" id="restartGameBtn" class="game-restart-link">🔄 Mula Semula</button>
+      </div>
+
+      <!-- Dynamic Interactive Mini-Game Stage -->
+      <div id="gameStageContainer" class="game-stage-container">
+        <!-- Populated dynamically by js/games.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- MODAL 2: POLAROID GAMBAR & MEMORI BULANAN (REVEALED ON WIN!)         -->
+  <!-- ==================================================================== -->
+  <div id="memoryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="memoryModalTitle">
+    <div class="modal-card memory-modal-card lace-card">
+      <button type="button" class="modal-close-btn" id="closeMemoryModalBtn" aria-label="Tutup">&times;</button>
+
+      <div class="memory-unlocked-banner" id="memoryUnlockedBanner">
+        ✨ Tahniah Sayang! Memori Bulan Ini Telah Terbuka! ✨
+      </div>
+
+      <div class="memory-modal-grid">
+        <!-- Cute Polaroid Photo Frame with Washi Tape & Flowers -->
+        <div class="polaroid-frame">
+          <div class="washi-tape" aria-hidden="true"></div>
+          <div class="polaroid-img-wrap">
+            <img id="memoryModalImg" src="" alt="Gambar Memori Bulanan" />
+          </div>
+          <div class="polaroid-caption">
+            <span id="memoryModalDateLabel">Januari • Permulaan Indah</span>
+            <span class="polaroid-heart">♥</span>
+          </div>
+          <div class="polaroid-sticker-bl" aria-hidden="true">🌸</div>
+          <div class="polaroid-sticker-tr" aria-hidden="true">🎀</div>
+        </div>
+
+        <!-- Story & Sweet Quote -->
+        <div class="memory-story-box">
+          <span class="memory-flower-tag" id="memoryModalFlowerTag">🌷 Bunga Camellia</span>
+          <h3 class="memory-story-title" id="memoryModalTitle">Langkah Pertama Tahun Kita</h3>
+          <blockquote class="memory-quote" id="memoryModalQuote">
+            “Setiap permulaan tahun terasa sempurna bila dimulakan bersama awak.”
+          </blockquote>
+          <p class="memory-story-text" id="memoryModalText"></p>
+
+          <div class="memory-modal-actions">
+            <button type="button" id="replayMonthGameBtn" class="btn-secondary-love">
+              <span>🎮 Main Semula</span>
+            </button>
+            <button type="button" id="nextMonthBtn" class="btn-primary-love">
+              <span>Bulan Seterusnya 🌸 &rarr;</span>
+            </button>
+            <button type="button" id="closeMemoryBottomBtn" class="btn-secondary-love" data-close-modal="memoryModal">
+              <span>✕ Tutup</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- MODAL 3: GRAND FINALE 12/12 SURPRISE CERTIFICATE & COLLAGE           -->
+  <!-- ==================================================================== -->
+  <div id="finaleModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="finaleTitle">
+    <div class="modal-card finale-modal-card lace-card">
+      <button type="button" class="modal-close-btn" id="closeFinaleModalBtn" aria-label="Tutup">&times;</button>
+
+      <div class="finale-crown">👑🌸💖🌸👑</div>
+      <span class="sweet-badge">✨ Kejutan Istimewa 12/12 Memori Lengkap! ✨</span>
+      <h3 id="finaleTitle" class="finale-title">Selamat Tahun Baru <span class="target-year-slot">2027</span>, Cinta Hatiku!</h3>
+      <p class="finale-message">
+        Sayang berjaya membuka kesemua <strong>12 Bulan Memori Cinta Kita</strong>! Terima kasih kerana menjadi sebahagian daripada setiap detik paling indah dalam hidup saya. Semoga tahun baru ini membawa sejuta lagi kebahagiaan, pelukan hangat, dan cinta yang kekal abadi buat kita berdua! 💍🌷✨
+      </p>
+
+      <div id="finaleCollageGrid" class="finale-collage-grid">
+        <!-- Mini thumbnails of all 12 months -->
+      </div>
+
+      <div class="finale-actions">
+        <button type="button" id="finaleFireworksBtn" class="btn-primary-love">
+          <span>🎆 Pancarkan Bunga Api Hati!</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- MODAL 4: CUSTOMIZER (TUKAR GAMBAR, NAMA & MEMORI DENGAN MUDAH)       -->
+  <!-- ==================================================================== -->
+  <div id="customizerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="customizerTitle">
+    <div class="modal-card customizer-modal-card lace-card">
+      <button type="button" class="modal-close-btn" id="closeCustomizerBtn" aria-label="Tutup">&times;</button>
+      <h3 id="customizerTitle" class="customizer-title">✏️ Ubah Gambar, Nama & Memori Bulanan</h3>
+      <p class="customizer-desc">
+        Tukar nama panggilan, ucapan, atau muat naik gambar sebenar setiap bulan. Tekan <strong>Simpan</strong> untuk lihat terus, atau muat turun fail <code>memories-data.js</code> untuk dimasukkan terus ke GitHub!
+      </p>
+
+      <div class="customizer-form">
+        <div class="form-row-two">
+          <label class="form-field">
+            <span>Nama Panggilan Sayang</span>
+            <input type="text" id="custPartnerName" placeholder="Contoh: Sayang / Aisyah" />
+          </label>
+          <label class="form-field">
+            <span>Nama Pengirim</span>
+            <input type="text" id="custSenderName" placeholder="Contoh: Harith" />
+          </label>
+        </div>
+
+        <hr class="soft-divider" />
+
+        <div class="form-field">
+          <span>Pilih Bulan Untuk Tukar Gambar & Memori</span>
+          <select id="custMonthSelect"></select>
+        </div>
+
+        <div class="form-field">
+          <span>Tajuk Memori Bulan Ini</span>
+          <input type="text" id="custMonthTitle" />
+        </div>
+
+        <div class="form-field">
+          <span>Petikan Manis (Quote)</span>
+          <input type="text" id="custMonthQuote" />
+        </div>
+
+        <div class="form-field">
+          <span>Cerita Memori Bulan Ini</span>
+          <textarea id="custMonthText" rows="3"></textarea>
+        </div>
+
+        <div class="form-field">
+          <span>Gambar Bulan Ini (Pilih fail gambar atau letak URL/path)</span>
+          <div class="photo-upload-row">
+            <input type="file" id="custMonthFile" accept="image/*" />
+            <input type="text" id="custMonthImgPath" placeholder="assets/memories/01-januari.svg" />
+          </div>
+          <small class="field-hint">Tip GitHub: Anda juga boleh letak gambar dalam folder <code>assets/memories/</code> atau muat naik di sini kemudian tekan "Muat Turun memories-data.js".</small>
+        </div>
+
+        <div class="customizer-actions">
+          <button type="button" id="saveCustomizerBtn" class="btn-primary-love">💾 Simpan Perubahan</button>
+          <button type="button" id="exportConfigBtn" class="btn-secondary-love">⬇️ Muat Turun memories-data.js</button>
+          <button type="button" id="unlockAllTestBtn" class="btn-text-subtle">🔓 Buka Semua 12 Bulan</button>
+          <button type="button" id="resetProgressBtn" class="btn-text-subtle danger">🔄 Reset Progress Game</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Pill -->
+  <div id="sweetToast" class="sweet-toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/memories-data.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

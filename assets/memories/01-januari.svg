@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe6f0"/>
+      <stop offset="100%" stop-color="#fff3e6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#ff6699" flood-opacity="0.22"/>
+    </filter>
+    <g id="sakuraPetal">
+      <path d="M0,0 C8,-12 22,-12 24,0 C22,12 8,12 0,0 Z" fill="#ffb3d1" opacity="0.75"/>
+    </g>
+    <g id="miniHeart">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#ff6699"/>
+    </g>
+    <g id="cornerFlower">
+      <circle cx="0" cy="-14" r="10" fill="#ffc2d9"/>
+      <circle cx="13" cy="-4" r="10" fill="#ffd6e6"/>
+      <circle cx="8" cy="11" r="10" fill="#ffb3d1"/>
+      <circle cx="-8" cy="11" r="10" fill="#ffd6e6"/>
+      <circle cx="-13" cy="-4" r="10" fill="#ffc2d9"/>
+      <circle cx="0" cy="0" r="7" fill="#ffe999"/>
+    </g>
+  </defs>
+
+  <!-- Soft Pastel Background -->
+  <rect width="600" height="450" fill="url(#bg)" rx="20"/>
+  <circle cx="300" cy="200" r="210" fill="url(#glow)"/>
+
+  <!-- Soft Bokeh Circles -->
+  <circle cx="85" cy="95" r="36" fill="#ffffff" opacity="0.32"/>
+  <circle cx="520" cy="110" r="48" fill="#ffffff" opacity="0.28"/>
+  <circle cx="110" cy="350" r="44" fill="#ffffff" opacity="0.25"/>
+  <circle cx="500" cy="330" r="34" fill="#ffffff" opacity="0.3"/>
+
+  <!-- Lace Inner Frame -->
+  <rect x="22" y="22" width="556" height="406" rx="18" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="8 6" opacity="0.85"/>
+  <rect x="30" y="30" width="540" height="390" rx="14" fill="none" stroke="#ff6699" stroke-width="1.2" opacity="0.3"/>
+
+  <!-- Corner Flowers -->
+  <use href="#cornerFlower" transform="translate(42,42) scale(0.9)"/>
+  <use href="#cornerFlower" transform="translate(558,42) scale(0.9)"/>
+  <use href="#cornerFlower" transform="translate(42,408) scale(0.9)"/>
+  <use href="#cornerFlower" transform="translate(558,408) scale(0.9)"/>
+
+  <!-- Floating Sparkles & Mini Hearts -->
+  <use href="#miniHeart" transform="translate(88, 62) scale(0.75)" opacity="0.65"/>
+  <use href="#miniHeart" transform="translate(485, 68) scale(0.65)" opacity="0.6"/>
+  <use href="#miniHeart" transform="translate(72, 275) scale(0.55)" opacity="0.5"/>
+  <use href="#miniHeart" transform="translate(508, 255) scale(0.7)" opacity="0.6"/>
+  <path d="M150,55 L153,63 L161,66 L153,69 L150,77 L147,69 L139,66 L147,63 Z" fill="#fffDF7" opacity="0.9"/>
+  <path d="M445,52 L448,60 L456,63 L448,66 L445,74 L442,66 L434,63 L442,60 Z" fill="#fffDF7" opacity="0.9"/>
+
+  <!-- Center Illustration Scene -->
+  <g filter="url(#softShadow)">
+    
+      <!-- Heart Balloons & Cute Bears/Bunnies -->
+      <line x1="250" y1="165" x2="285" y2="275" stroke="#d48aa6" stroke-width="2"/>
+      <line x1="350" y1="150" x2="315" y2="275" stroke="#d48aa6" stroke-width="2"/>
+      <line x1="300" y1="125" x2="300" y2="275" stroke="#d48aa6" stroke-width="2"/>
+      <!-- Heart Balloon Left -->
+      <path d="M250 175 C215 145 200 115 220 98 C235 85 250 100 250 110 C250 100 265 85 280 98 C300 115 285 145 250 175 Z" fill="#ff85b3"/>
+      <!-- Heart Balloon Right -->
+      <path d="M350 165 C315 135 300 105 320 88 C335 75 350 90 350 100 C350 90 365 75 380 88 C400 105 385 135 350 165 Z" fill="#ffa3c7"/>
+      <!-- Big Center Heart Balloon -->
+      <path d="M300 148 C255 110 238 75 262 54 C280 38 300 56 300 70 C300 56 320 38 338 54 C362 75 345 110 300 148 Z" fill="#ff4d88"/>
+      <circle cx="278" cy="68" r="7" fill="#ffffff" opacity="0.5"/>
+      <!-- Ribbon Bow & Camellia Bouquet at bottom -->
+      <ellipse cx="300" cy="290" rx="85" ry="26" fill="#fff9fb"/>
+      <path d="M300 272 C275 250 255 265 272 282 C255 292 275 308 300 284 Z" fill="#ff6699"/>
+      <path d="M300 272 C325 250 345 265 328 282 C345 292 325 308 300 284 Z" fill="#ff6699"/>
+      <circle cx="300" cy="278" r="8" fill="#ffd166"/>
+      <circle cx="242" cy="280" r="18" fill="#ffb3d1"/><circle cx="242" cy="280" r="6" fill="#ffe066"/>
+      <circle cx="358" cy="280" r="18" fill="#ffb3d1"/><circle cx="358" cy="280" r="6" fill="#ffe066"/>
+    
+  </g>
+
+  <!-- Cute Bottom Ribbon Pill -->
+  <g transform="translate(300, 386)">
+    <rect x="-155" y="-22" width="310" height="44" rx="22" fill="#ffffff" opacity="0.92" stroke="#ff6699" stroke-width="1.5"/>
+    <text x="0" y="-2" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#ff6699">JANUARI • KENANGAN MANIS</text>
+    <text x="0" y="14" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#9c5c78">Permulaan Tahun Bersama Sayang ♥</text>
+  </g>
+</svg>

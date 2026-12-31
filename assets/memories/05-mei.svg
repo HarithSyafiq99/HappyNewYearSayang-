@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0e6"/>
+      <stop offset="100%" stop-color="#ffe3ee"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#f0568c" flood-opacity="0.22"/>
+    </filter>
+    <g id="sakuraPetal">
+      <path d="M0,0 C8,-12 22,-12 24,0 C22,12 8,12 0,0 Z" fill="#ffb3d1" opacity="0.75"/>
+    </g>
+    <g id="miniHeart">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#f0568c"/>
+    </g>
+    <g id="cornerFlower">
+      <circle cx="0" cy="-14" r="10" fill="#ffc2d9"/>
+      <circle cx="13" cy="-4" r="10" fill="#ffd6e6"/>
+      <circle cx="8" cy="11" r="10" fill="#ffb3d1"/>
+      <circle cx="-8" cy="11" r="10" fill="#ffd6e6"/>
+      <circle cx="-13" cy="-4" r="10" fill="#ffc2d9"/>
+      <circle cx="0" cy="0" r="7" fill="#ffe999"/>
+    </g>
+  </defs>
+
+  <!-- Soft Pastel Background -->
+  <rect width="600" height="450" fill="url(#bg)" rx="20"/>
+  <circle cx="300" cy="200" r="210" fill="url(#glow)"/>
+
+  <!-- Soft Bokeh Circles -->
+  <circle cx="85" cy="95" r="36" fill="#ffffff" opacity="0.32"/>
+  <circle cx="520" cy="110" r="48" fill="#ffffff" opacity="0.28"/>
+  <circle cx="110" cy="350" r="44" fill="#ffffff" opacity="0.25"/>
+  <circle cx="500" cy="330" r="34" fill="#ffffff" opacity="0.3"/>
+
+  <!-- Lace Inner Frame -->
+  <rect x="22" y="22" width="556" height="406" rx="18" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="8 6" opacity="0.85"/>
+  <rect x="30" y="30" width="540" height="390" rx="14" fill="none" stroke="#f0568c" stroke-width="1.2" opacity="0.3"/>
+
+  <!-- Corner Flowers -->
+  <use href="#cornerFlower" transform="translate(42,42) scale(0.9)"/>
+  <use href="#cornerFlower" transform="translate(558,42) scale(0.9)"/>
+  <use href="#cornerFlower" transform="translate(42,408) scale(0.9)"/>
+  <use href="#cornerFlower" transform="translate(558,408) scale(0.9)"/>
+
+  <!-- Floating Sparkles & Mini Hearts -->
+  <use href="#miniHeart" transform="translate(88, 62) scale(0.75)" opacity="0.65"/>
+  <use href="#miniHeart" transform="translate(485, 68) scale(0.65)" opacity="0.6"/>
+  <use href="#miniHeart" transform="translate(72, 275) scale(0.55)" opacity="0.5"/>
+  <use href="#miniHeart" transform="translate(508, 255) scale(0.7)" opacity="0.6"/>
+  <path d="M150,55 L153,63 L161,66 L153,69 L150,77 L147,69 L139,66 L147,63 Z" fill="#fffDF7" opacity="0.9"/>
+  <path d="M445,52 L448,60 L456,63 L448,66 L445,74 L442,66 L434,63 L442,60 Z" fill="#fffDF7" opacity="0.9"/>
+
+  <!-- Center Illustration Scene -->
+  <g filter="url(#softShadow)">
+    
+      <!-- Cute Cafe Plate & Strawberry Shortcake + Two Heart Lattes -->
+      <ellipse cx="300" cy="278" rx="145" ry="30" fill="#ffffff" opacity="0.9" stroke="#ffc2d9" stroke-width="2"/>
+      <!-- Strawberry Cake Center -->
+      <path d="M245 210 L355 210 L355 270 Q300 278 245 270 Z" fill="#fff6ea" stroke="#f3c6a8" stroke-width="2"/>
+      <rect x="245" y="234" width="110" height="12" fill="#ff85ad"/>
+      <path d="M242 210 Q260 224 275 210 Q292 224 308 210 Q325 224 340 210 Q350 220 358 210 C355 186 245 186 242 210 Z" fill="#ffffff"/>
+      <!-- Big Cute Strawberry on top -->
+      <path d="M300 154 C282 154 278 184 300 196 C322 184 318 154 300 154 Z" fill="#ff3b6b"/>
+      <ellipse cx="300" cy="154" rx="12" ry="4" fill="#70c174"/>
+      <circle cx="295" cy="172" r="1.8" fill="#ffe6ea"/><circle cx="305" cy="172" r="1.8" fill="#ffe6ea"/><circle cx="300" cy="182" r="1.8" fill="#ffe6ea"/>
+      <!-- Two Cute Pink Teacups -->
+      <g transform="translate(190, 238)">
+        <rect x="-24" y="0" width="48" height="34" rx="14" fill="#ffb3d1"/>
+        <circle cx="26" cy="16" r="9" fill="none" stroke="#ffb3d1" stroke-width="4"/>
+        <path d="M0 -8 C-10 -18 -14 -24 -8 -28 C-4 -31 0 -26 0 -23 C0 -26 4 -31 8 -28 C14 -24 10 -18 0 -8 Z" fill="#ff5c93"/>
+      </g>
+      <g transform="translate(410, 238)">
+        <rect x="-24" y="0" width="48" height="34" rx="14" fill="#ffb3d1"/>
+        <circle cx="26" cy="16" r="9" fill="none" stroke="#ffb3d1" stroke-width="4"/>
+        <path d="M0 -8 C-10 -18 -14 -24 -8 -28 C-4 -31 0 -26 0 -23 C0 -26 4 -31 8 -28 C14 -24 10 -18 0 -8 Z" fill="#ff5c93"/>
+      </g>
+    
+  </g>
+
+  <!-- Cute Bottom Ribbon Pill -->
+  <g transform="translate(300, 386)">
+    <rect x="-155" y="-22" width="310" height="44" rx="22" fill="#ffffff" opacity="0.92" stroke="#f0568c" stroke-width="1.5"/>
+    <text x="0" y="-2" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#f0568c">MEI • DATE MANIS KITA</text>
+    <text x="0" y="14" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#9c5c78">Kek Strawberi & Senyumanmu ♥</text>
+  </g>
+</svg>

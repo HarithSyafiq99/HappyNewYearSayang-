@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f1e4ff"/>
+      <stop offset="100%" stop-color="#ffe3f1"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#c8509b" flood-opacity="0.22"/>
+    </filter>
+    <g id="sakuraPetal">
+      <path d="M0,0 C8,-12 22,-12 24,0 C22,12 8,12 0,0 Z" fill="#ffb3d1" opacity="0.75"/>
+    </g>
+    <g id="miniHeart">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#c8509b"/>
+    </g>
+    <g id="cornerFlower">
+      <circle cx="0" cy="-14" r="10" fill="#ffc2d9"/>
+      <circle cx="13" cy="-4" r="10" fill="#ffd6e6"/>
+      <circle cx="8" cy="11" r="10" fill="#ffb3d1"/>
+      <circle cx="-8" cy="11" r="10" fill="#ffd6e6"/>
+      <circle cx="-13" cy="-4" r="10" fill="#ffc2d9"/>
+      <circle cx="0" cy="0" r="7" fill="#ffe999"/>
+    </g>
+  </defs>
+
+  <!-- Soft Pastel Background -->
+  <rect width="600" height="450" fill="url(#bg)" rx="20"/>
+  <circle cx="300" cy="200" r="210" fill="url(#glow)"/>
+
+  <!-- Soft Bokeh Circles -->
+  <circle cx="85" cy="95" r="36" fill="#ffffff" opacity="0.32"/>
+  <circle cx="520" cy="110" r="48" fill="#ffffff" opacity="0.28"/>
+  <circle cx="110" cy="350" r="44" fill="#ffffff" opacity="0.25"/>
+  <circle cx="500" cy="330" r="34" fill="#ffffff" opacity="0.3"/>
+
+  <!-- Lace Inner Frame -->
+  <rect x="22" y="22" width="556" height="406" rx="18" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="8 6" opacity="0.85"/>
+  <rect x="30" y="30" width="540" height="390" rx="14" fill="none" stroke="#c8509b" stroke-width="1.2" opacity="0.3"/>
+
+  <!-- Corner Flowers -->
+  <use href="#cornerFlower" transform="translate(42,42) scale(0.9)"/>
+  <use href="#cornerFlower" transform="translate(558,42) scale(0.9)"/>
+  <use href="#cornerFlower" transform="translate(42,408) scale(0.9)"/>
+  <use href="#cornerFlower" transform="translate(558,408) scale(0.9)"/>
+
+  <!-- Floating Sparkles & Mini Hearts -->
+  <use href="#miniHeart" transform="translate(88, 62) scale(0.75)" opacity="0.65"/>
+  <use href="#miniHeart" transform="translate(485, 68) scale(0.65)" opacity="0.6"/>
+  <use href="#miniHeart" transform="translate(72, 275) scale(0.55)" opacity="0.5"/>
+  <use href="#miniHeart" transform="translate(508, 255) scale(0.7)" opacity="0.6"/>
+  <path d="M150,55 L153,63 L161,66 L153,69 L150,77 L147,69 L139,66 L147,63 Z" fill="#fffDF7" opacity="0.9"/>
+  <path d="M445,52 L448,60 L456,63 L448,66 L445,74 L442,66 L434,63 L442,60 Z" fill="#fffDF7" opacity="0.9"/>
+
+  <!-- Center Illustration Scene -->
+  <g filter="url(#softShadow)">
+    
+      <!-- Dreamy Crescent Moon & Heart Constellation -->
+      <path d="M250 110 A75 75 0 1 0 345 235 A58 58 0 1 1 250 110 Z" fill="#ffe89e"/>
+      <!-- Heart Constellation Lines -->
+      <g stroke="#ffffff" stroke-width="2" stroke-dasharray="4 4" opacity="0.9">
+        <polygon points="340,185 305,150 315,122 340,136 365,122 375,150"/>
+      </g>
+      <!-- Glowing Stars -->
+      <circle cx="340" cy="185" r="6" fill="#ff7aa8"/>
+      <circle cx="305" cy="150" r="6" fill="#ffd166"/>
+      <circle cx="315" cy="122" r="6" fill="#ff7aa8"/>
+      <circle cx="340" cy="136" r="6" fill="#ffd166"/>
+      <circle cx="365" cy="122" r="6" fill="#ff7aa8"/>
+      <circle cx="375" cy="150" r="6" fill="#ffd166"/>
+      <!-- Pastel Clouds -->
+      <g fill="#ffffff" opacity="0.88">
+        <circle cx="220" cy="272" r="24"/><circle cx="248" cy="266" r="30"/><circle cx="278" cy="274" r="22"/>
+        <circle cx="335" cy="276" r="22"/><circle cx="362" cy="268" r="28"/><circle cx="390" cy="275" r="22"/>
+      </g>
+    
+  </g>
+
+  <!-- Cute Bottom Ribbon Pill -->
+  <g transform="translate(300, 386)">
+    <rect x="-155" y="-22" width="310" height="44" rx="22" fill="#ffffff" opacity="0.92" stroke="#c8509b" stroke-width="1.5"/>
+    <text x="0" y="-2" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#c8509b">OGOS • BINTANG CINTA</text>
+    <text x="0" y="14" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#9c5c78">Cahaya Paling Terang Di Hatiku ♥</text>
+  </g>
+</svg>
